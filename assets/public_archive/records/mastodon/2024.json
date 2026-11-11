@@ -1429,7 +1429,7 @@
       "date": "2024-01-17T14:41:19+00:00",
       "language": "en",
       "metrics": {
-        "likes": 647,
+        "likes": 643,
         "reposts": 241
       },
       "persona": "mistersql",
@@ -1996,12 +1996,12 @@
     },
     {
       "canonicalUrl": "https://mastodon.social/@mistersql/111801774448499286",
-      "contentHtml": "<p><a href=\"https://toot.community/@corbin\" rel=\"nofollow noopener\">@corbin</a> ChatGPT4 writes better unit tests than 3.5. Using the bots is a matter of finding their sweet spots of what they can do. That they&#x27;re catastrophically bad in one area doesn&#x27;t mean they&#x27;re bad in all areas.</p><p>GPT Builder/Custom GPTs are little more than a mashup of an initial prompt and plugins (tools). I think for most cases plain chatgpt is better. Maybe in a year they&#x27;ll get the assistants right.</p>",
-      "contentText": "@corbin ChatGPT4 writes better unit tests than 3.5. Using the bots is a matter of finding their sweet spots of what they can do. That they're catastrophically bad in one area doesn't mean they're bad in all areas.\nGPT Builder/Custom GPTs are little more than a mashup of an initial prompt and plugins (tools). I think for most cases plain chatgpt is better. Maybe in a year they'll get the assistants right.",
+      "contentHtml": "<p>@corbin@toot.community ChatGPT4 writes better unit tests than 3.5. Using the bots is a matter of finding their sweet spots of what they can do. That they&#x27;re catastrophically bad in one area doesn&#x27;t mean they&#x27;re bad in all areas.</p><p>GPT Builder/Custom GPTs are little more than a mashup of an initial prompt and plugins (tools). I think for most cases plain chatgpt is better. Maybe in a year they&#x27;ll get the assistants right.</p>",
+      "contentText": "@corbin@toot.community ChatGPT4 writes better unit tests than 3.5. Using the bots is a matter of finding their sweet spots of what they can do. That they're catastrophically bad in one area doesn't mean they're bad in all areas.\nGPT Builder/Custom GPTs are little more than a mashup of an initial prompt and plugins (tools). I think for most cases plain chatgpt is better. Maybe in a year they'll get the assistants right.",
       "date": "2024-01-22T21:41:33+00:00",
       "language": "en",
       "metrics": {
-        "likes": 1,
+        "likes": 0,
         "reposts": 0
       },
       "persona": "mistersql",
@@ -5551,7 +5551,7 @@
       "date": "2024-02-25T21:50:10+00:00",
       "language": "en",
       "metrics": {
-        "likes": 4,
+        "likes": 3,
         "reposts": 2
       },
       "parts": [
@@ -5562,7 +5562,7 @@
           "depth": 0,
           "language": "en",
           "metrics": {
-            "likes": 4,
+            "likes": 3,
             "reposts": 2
           },
           "sourceId": "111994326927068793",
@@ -5835,7 +5835,7 @@
       "language": "en",
       "metrics": {
         "likes": 3,
-        "reposts": 1
+        "reposts": 0
       },
       "persona": "mistersql",
       "schemaVersion": 1,
@@ -15865,7 +15865,7 @@
       "date": "2024-05-30T21:30:45+00:00",
       "language": "en",
       "metrics": {
-        "likes": 18,
+        "likes": 17,
         "reposts": 7
       },
       "persona": "mistersql",
@@ -18634,7 +18634,7 @@
       "date": "2024-07-19T11:49:01+00:00",
       "language": "en",
       "metrics": {
-        "likes": 26,
+        "likes": 25,
         "reposts": 8
       },
       "persona": "mistersql",
@@ -18688,8 +18688,8 @@
       "date": "2024-07-19T12:14:56+00:00",
       "language": "en",
       "metrics": {
-        "likes": 960,
-        "reposts": 483
+        "likes": 949,
+        "reposts": 482
       },
       "parts": [
         {
@@ -18699,8 +18699,8 @@
           "depth": 0,
           "language": "en",
           "metrics": {
-            "likes": 960,
-            "reposts": 483
+            "likes": 949,
+            "reposts": 482
           },
           "sourceId": "112813100025254367",
           "tags": [
@@ -19583,6 +19583,23 @@
         "irobot",
         "roomba"
       ],
+      "visibility": "public"
+    },
+    {
+      "canonicalUrl": "https://mastodon.social/@mistersql/112861192401086135",
+      "contentHtml": "<p><a href=\"https://aus.social/@Susan60\" rel=\"nofollow noopener\">@Susan60</a> <a href=\"https://mastodon.social/@raiderrobert\" rel=\"nofollow noopener\">@raiderrobert</a> I like to think there is some place where humans will survive. Zuckerberg thinks it is in Hawaii. I think it is somewhere in Canada. Who knows, maybe no humans will survive and giant squirrels will replace us in the post human desert</p>",
+      "contentText": "@Susan60 @raiderrobert I like to think there is some place where humans will survive. Zuckerberg thinks it is in Hawaii. I think it is somewhere in Canada. Who knows, maybe no humans will survive and giant squirrels will replace us in the post human desert",
+      "date": "2024-07-28T00:05:28+00:00",
+      "language": "en",
+      "metrics": {
+        "likes": 0,
+        "reposts": 0
+      },
+      "persona": "mistersql",
+      "schemaVersion": 1,
+      "socialKind": "post",
+      "source": "mastodon",
+      "sourceId": "112861192401086135",
       "visibility": "public"
     },
     {
@@ -21072,7 +21089,7 @@
       "language": "en",
       "metrics": {
         "likes": 1,
-        "reposts": 1
+        "reposts": 0
       },
       "persona": "mistersql",
       "schemaVersion": 1,
@@ -21248,7 +21265,7 @@
       "language": "en",
       "metrics": {
         "likes": 117,
-        "reposts": 58
+        "reposts": 57
       },
       "persona": "mistersql",
       "schemaVersion": 1,
@@ -21714,7 +21731,7 @@
       "language": "en",
       "metrics": {
         "likes": 8,
-        "reposts": 3
+        "reposts": 2
       },
       "parts": [
         {
@@ -21725,7 +21742,7 @@
           "language": "en",
           "metrics": {
             "likes": 8,
-            "reposts": 3
+            "reposts": 2
           },
           "sourceId": "113036647649313486"
         },
@@ -21775,7 +21792,7 @@
       "language": "en",
       "metrics": {
         "likes": 19,
-        "reposts": 4
+        "reposts": 3
       },
       "persona": "mistersql",
       "schemaVersion": 1,
@@ -21933,7 +21950,7 @@
           "depth": 6,
           "language": "en",
           "metrics": {
-            "likes": 10,
+            "likes": 9,
             "reposts": 3
           },
           "replyToSourceId": "113053836852496193",
@@ -23112,6 +23129,23 @@
       "visibility": "public"
     },
     {
+      "canonicalUrl": "https://mastodon.social/@mistersql/113096148424347489",
+      "contentHtml": "<p>@chris@social.uggs.io What did you think was the correct answer?</p>",
+      "contentText": "@chris@social.uggs.io What did you think was the correct answer?",
+      "date": "2024-09-07T11:57:52+00:00",
+      "language": "en",
+      "metrics": {
+        "likes": 0,
+        "reposts": 0
+      },
+      "persona": "mistersql",
+      "schemaVersion": 1,
+      "socialKind": "post",
+      "source": "mastodon",
+      "sourceId": "113096148424347489",
+      "visibility": "public"
+    },
+    {
       "canonicalUrl": "https://mastodon.social/@mistersql/113096229130577038",
       "contentHtml": "<p>**then**: Everything has been said, but not everyone has said it.<br>**now**: Everything has been said and everyone has said it and it now are on nonstop repeat in<br>- your feed<br>- the Local<br>- the Federated<br>- each tag<br>- the same for all your alt accounts</p>",
       "contentText": "**then**: Everything has been said, but not everyone has said it.\n**now**: Everything has been said and everyone has said it and it now are on nonstop repeat in\n- your feed\n- the Local\n- the Federated\n- each tag\n- the same for all your alt accounts",
@@ -24139,7 +24173,7 @@
       "language": "en",
       "metrics": {
         "likes": 10,
-        "reposts": 22
+        "reposts": 21
       },
       "persona": "mistersql",
       "schemaVersion": 1,
@@ -24357,6 +24391,23 @@
       "socialKind": "post",
       "source": "mastodon",
       "sourceId": "113166714839296115",
+      "visibility": "public"
+    },
+    {
+      "canonicalUrl": "https://mastodon.social/@mistersql/113169325369603655",
+      "contentHtml": "<p>@n_dimension@infosec.exchange It might be right on popularity and functionality. It doesn&#x27;t have access to current CVE databases. You might want to do a RAG pattern so the thing it isn&#x27;t expected to know are grounded in a database.</p>",
+      "contentText": "@n_dimension@infosec.exchange It might be right on popularity and functionality. It doesn't have access to current CVE databases. You might want to do a RAG pattern so the thing it isn't expected to know are grounded in a database.",
+      "date": "2024-09-20T10:07:44+00:00",
+      "language": "en",
+      "metrics": {
+        "likes": 1,
+        "reposts": 1
+      },
+      "persona": "mistersql",
+      "schemaVersion": 1,
+      "socialKind": "post",
+      "source": "mastodon",
+      "sourceId": "113169325369603655",
       "visibility": "public"
     },
     {
@@ -25439,6 +25490,23 @@
         "retrocomputing"
       ],
       "visibility": "public"
+    },
+    {
+      "canonicalUrl": "https://mastodon.social/@mistersql/113223125176598453",
+      "contentHtml": "<p><a href=\"https://kolektiva.social/@EricLawton\" rel=\"nofollow noopener\">@EricLawton</a> <a href=\"https://mastodon.cloud/@jasongorman\" rel=\"nofollow noopener\">@jasongorman</a> Title inflation, Jr Software Developers are now (computer) Managers.</p>",
+      "contentText": "@EricLawton @jasongorman Title inflation, Jr Software Developers are now (computer) Managers.",
+      "date": "2024-09-29T22:09:44+00:00",
+      "language": "en",
+      "metrics": {
+        "likes": 0,
+        "reposts": 0
+      },
+      "persona": "mistersql",
+      "schemaVersion": 1,
+      "socialKind": "post",
+      "source": "mastodon",
+      "sourceId": "113223125176598453",
+      "visibility": "unlisted"
     },
     {
       "canonicalUrl": "https://mastodon.social/@mistersql/113226286696990667",
@@ -26798,7 +26866,7 @@
     },
     {
       "canonicalUrl": "https://mastodon.social/@mistersql/113283717119767510",
-      "contentHtml": "<p>Some Star Wars inspired syntax for <a href=\"https://mastodon.social/tags/python\" rel=\"nofollow noopener\">#python</a> </p><p>```python<br>do:<br>   httpx.get(&#x27;<a href=\"https://httpbin.org/get\" rel=\"nofollow noopener\">https://httpbin.org/get</a>&#x27;)<br>not:<br>   print(&quot;Can&#x27;t do it&quot;)<br>```</p>",
+      "contentHtml": "<p>Some Star Wars inspired syntax for <a href=\"https://mastodon.social/tags/python\" rel=\"nofollow noopener\">#python</a> </p><p>```python<br>do:<br>   httpx.get(&#x27;<a href=\"https://httpbin.org/get&#x27;\" rel=\"nofollow noopener\">https://httpbin.org/get&#x27;</a>)<br>not:<br>   print(&quot;Can&#x27;t do it&quot;)<br>```</p>",
       "contentText": "Some Star Wars inspired syntax for #python \n```python\ndo:\n httpx.get('https://httpbin.org/get')\nnot:\n print(\"Can't do it\")\n```",
       "date": "2024-10-10T14:59:03+00:00",
       "language": "en",
@@ -26884,8 +26952,8 @@
       "date": "2024-10-10T18:40:33+00:00",
       "language": "en",
       "metrics": {
-        "likes": 421,
-        "reposts": 179
+        "likes": 420,
+        "reposts": 176
       },
       "persona": "mistersql",
       "schemaVersion": 1,
@@ -27044,7 +27112,7 @@
       "language": "en",
       "metrics": {
         "likes": 2,
-        "reposts": 1
+        "reposts": 0
       },
       "persona": "mistersql",
       "schemaVersion": 1,
@@ -27078,7 +27146,7 @@
       "language": "en",
       "metrics": {
         "likes": 6,
-        "reposts": 4
+        "reposts": 3
       },
       "persona": "mistersql",
       "schemaVersion": 1,
@@ -28067,6 +28135,23 @@
       "visibility": "public"
     },
     {
+      "canonicalUrl": "https://mastodon.social/@mistersql/113375914416432046",
+      "contentHtml": "<p><a href=\"https://dmv.community/@srepetsk\" rel=\"nofollow noopener\">@srepetsk</a> 1st year of the new tradition</p>",
+      "contentText": "@srepetsk 1st year of the new tradition",
+      "date": "2024-10-26T21:46:02+00:00",
+      "language": "en",
+      "metrics": {
+        "likes": 0,
+        "reposts": 0
+      },
+      "persona": "mistersql",
+      "schemaVersion": 1,
+      "socialKind": "post",
+      "source": "mastodon",
+      "sourceId": "113375914416432046",
+      "visibility": "public"
+    },
+    {
       "canonicalUrl": "https://mastodon.social/@mistersql/113379030912059930",
       "contentHtml": "<p>One hour left to train for the marathon.</p>",
       "contentText": "One hour left to train for the marathon.",
@@ -28715,6 +28800,23 @@
       "visibility": "public"
     },
     {
+      "canonicalUrl": "https://mastodon.social/@mistersql/113436318290886185",
+      "contentHtml": "<p><a href=\"https://hachyderm.io/@aburka\" rel=\"nofollow noopener\">@aburka</a> Suggest who is pure enough and I&#x27;ll research them.</p>",
+      "contentText": "@aburka Suggest who is pure enough and I'll research them.",
+      "date": "2024-11-06T13:47:32+00:00",
+      "language": "en",
+      "metrics": {
+        "likes": 0,
+        "reposts": 0
+      },
+      "persona": "mistersql",
+      "schemaVersion": 1,
+      "socialKind": "post",
+      "source": "mastodon",
+      "sourceId": "113436318290886185",
+      "visibility": "public"
+    },
+    {
       "canonicalUrl": "https://mastodon.social/@mistersql/113437992006728523",
       "contentHtml": "<p>Which pandemic will Kennedy trigger this next 4 years?</p>",
       "contentText": "Which pandemic will Kennedy trigger this next 4 years?",
@@ -28722,7 +28824,7 @@
       "language": "en",
       "metrics": {
         "likes": 1,
-        "reposts": 4
+        "reposts": 3
       },
       "persona": "mistersql",
       "poll": {
@@ -29049,7 +29151,7 @@
       "language": "en",
       "metrics": {
         "likes": 1,
-        "reposts": 1
+        "reposts": 0
       },
       "persona": "mistersql",
       "schemaVersion": 1,
@@ -29999,7 +30101,7 @@
       "date": "2024-11-21T19:15:48+00:00",
       "language": "en",
       "metrics": {
-        "likes": 7,
+        "likes": 6,
         "reposts": 1
       },
       "persona": "mistersql",
@@ -30210,7 +30312,7 @@
       "date": "2024-11-26T15:44:57+00:00",
       "language": "en",
       "metrics": {
-        "likes": 384,
+        "likes": 383,
         "reposts": 188
       },
       "persona": "mistersql",
@@ -30938,6 +31040,23 @@
       "tags": [
         "appconfig"
       ],
+      "visibility": "public"
+    },
+    {
+      "canonicalUrl": "https://mastodon.social/@mistersql/113618062821974151",
+      "contentHtml": "<p>@tokipona.org@bsky.brid.gy lipu linja li nasa lukin.</p>",
+      "contentText": "@tokipona.org@bsky.brid.gy lipu linja li nasa lukin.",
+      "date": "2024-12-08T16:07:34+00:00",
+      "language": "en",
+      "metrics": {
+        "likes": 0,
+        "reposts": 0
+      },
+      "persona": "mistersql",
+      "schemaVersion": 1,
+      "socialKind": "post",
+      "source": "mastodon",
+      "sourceId": "113618062821974151",
       "visibility": "public"
     },
     {

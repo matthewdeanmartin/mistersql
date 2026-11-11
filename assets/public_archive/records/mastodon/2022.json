@@ -1655,7 +1655,7 @@
       "language": "en",
       "metrics": {
         "likes": 11,
-        "reposts": 3
+        "reposts": 2
       },
       "persona": "mistersql",
       "schemaVersion": 1,
@@ -3525,6 +3525,23 @@
       "socialKind": "post",
       "source": "mastodon",
       "sourceId": "109411223345605283",
+      "visibility": "public"
+    },
+    {
+      "canonicalUrl": "https://mastodon.social/@mistersql/109411508982055226",
+      "contentHtml": "<p>@vivianthus@towns.gay it can&#x27;t even support a taco bell or subway.</p>",
+      "contentText": "@vivianthus@towns.gay it can't even support a taco bell or subway.",
+      "date": "2022-11-26T18:25:36+00:00",
+      "language": "en",
+      "metrics": {
+        "likes": 0,
+        "reposts": 0
+      },
+      "persona": "mistersql",
+      "schemaVersion": 1,
+      "socialKind": "post",
+      "source": "mastodon",
+      "sourceId": "109411508982055226",
       "visibility": "public"
     },
     {
@@ -5402,7 +5419,7 @@
       "date": "2022-12-03T01:16:23+00:00",
       "language": "en",
       "metrics": {
-        "likes": 4,
+        "likes": 3,
         "reposts": 0
       },
       "persona": "mistersql",
@@ -8618,7 +8635,7 @@
     },
     {
       "canonicalUrl": "https://mastodon.social/@mistersql/109541206116363054",
-      "contentHtml": "<p>Any server can go down. Store your digital archives in URLs stored in bookmark managers all over the web, using </p><p>Hashify.me and urlpages</p><p><a href=\"https://hashify.me/IyBUaXRsZQ\" rel=\"nofollow noopener\">https://hashify.me/IyBUaXRsZQ</a>==</p><p><a href=\"https://github.com/jstrieb/urlpages\" rel=\"nofollow noopener\">https://github.com/jstrieb/urlpages</a></p>",
+      "contentHtml": "<p>Any server can go down. Store your digital archives in URLs stored in bookmark managers all over the web, using </p><p>Hashify.me and urlpages</p><p><a href=\"https://hashify.me/IyBUaXRsZQ==\" rel=\"nofollow noopener\">https://hashify.me/IyBUaXRsZQ==</a></p><p><a href=\"https://github.com/jstrieb/urlpages\" rel=\"nofollow noopener\">https://github.com/jstrieb/urlpages</a></p>",
       "contentText": "Any server can go down. Store your digital archives in URLs stored in bookmark managers all over the web, using \nHashify.me and urlpages\nhttps://hashify.me/IyBUaXRsZQ==\nhttps://github.com/jstrieb/urlpages",
       "date": "2022-12-19T16:09:17+00:00",
       "language": "en",
@@ -9838,7 +9855,7 @@
       "language": "en",
       "metrics": {
         "likes": 3,
-        "reposts": 4
+        "reposts": 3
       },
       "persona": "mistersql",
       "schemaVersion": 1,

@@ -5086,6 +5086,23 @@
       "visibility": "public"
     },
     {
+      "canonicalUrl": "https://mastodon.social/@mistersql/109849056593052163",
+      "contentHtml": "<p><a href=\"https://mathstodon.xyz/@rreusser\" rel=\"nofollow noopener\">@rreusser</a> Family &amp; the office was an isolating alienating hellscape of a desert of social interaction. You want to do your 8 hours of zoom at your desk pre-pandemic or at home post-pandemic?</p>",
+      "contentText": "@rreusser Family & the office was an isolating alienating hellscape of a desert of social interaction. You want to do your 8 hours of zoom at your desk pre-pandemic or at home post-pandemic?",
+      "date": "2023-02-12T00:59:43+00:00",
+      "language": "en",
+      "metrics": {
+        "likes": 1,
+        "reposts": 0
+      },
+      "persona": "mistersql",
+      "schemaVersion": 1,
+      "socialKind": "post",
+      "source": "mastodon",
+      "sourceId": "109849056593052163",
+      "visibility": "public"
+    },
+    {
       "canonicalUrl": "https://mastodon.social/@mistersql/109849066229639960",
       "contentHtml": "<p><a href=\"https://misskey.de/@divVerent\" rel=\"nofollow noopener\">@divVerent</a> That is the one that gets used as a textbook case of how easy it is to get people to distrust chemical names &amp; confidently say that it is dangerous.</p><p><a href=\"https://en.wikipedia.org/wiki/Dihydrogen_monoxide_parody\" rel=\"nofollow noopener\">https://en.wikipedia.org/wiki/Dihydrogen_monoxide_parody</a></p>",
       "contentText": "@divVerent That is the one that gets used as a textbook case of how easy it is to get people to distrust chemical names & confidently say that it is dangerous.\nhttps://en.wikipedia.org/wiki/Dihydrogen_monoxide_parody",
@@ -13822,7 +13839,7 @@
       "date": "2023-04-28T21:44:37+00:00",
       "language": "en",
       "metrics": {
-        "likes": 259,
+        "likes": 257,
         "reposts": 254
       },
       "persona": "mistersql",
@@ -20369,7 +20386,7 @@
       "language": "en",
       "metrics": {
         "likes": 3,
-        "reposts": 2
+        "reposts": 1
       },
       "persona": "mistersql",
       "schemaVersion": 1,
@@ -22482,6 +22499,23 @@
       "visibility": "public"
     },
     {
+      "canonicalUrl": "https://mastodon.social/@mistersql/110876492762156223",
+      "contentHtml": "<p>@MOULE@mastodon.moule.world Internally it represents each word as a number.</p>",
+      "contentText": "@MOULE@mastodon.moule.world Internally it represents each word as a number.",
+      "date": "2023-08-12T11:50:15+00:00",
+      "language": "en",
+      "metrics": {
+        "likes": 1,
+        "reposts": 0
+      },
+      "persona": "mistersql",
+      "schemaVersion": 1,
+      "socialKind": "post",
+      "source": "mastodon",
+      "sourceId": "110876492762156223",
+      "visibility": "public"
+    },
+    {
       "canonicalUrl": "https://mastodon.social/@mistersql/110877140764830237",
       "contentHtml": "<p>How do <a href=\"https://mastodon.social/tags/pypi\" rel=\"nofollow noopener\">#pypi</a> packages go viral? (or <a href=\"https://mastodon.social/tags/github\" rel=\"nofollow noopener\">#github</a> repos for that matter)</p><p>Conference talks? Is reddit (or reddit like things) doing it?</p>",
       "contentText": "How do #pypi packages go viral? (or #github repos for that matter)\nConference talks? Is reddit (or reddit like things) doing it?",
@@ -24132,6 +24166,23 @@
       "visibility": "public"
     },
     {
+      "canonicalUrl": "https://mastodon.social/@mistersql/111047507563387581",
+      "contentHtml": "<p>@ancient_catbus@jorts.horse Smart cat finds TWO ways out of a paper bag.</p>",
+      "contentText": "@ancient_catbus@jorts.horse Smart cat finds TWO ways out of a paper bag.",
+      "date": "2023-09-11T16:41:33+00:00",
+      "language": "en",
+      "metrics": {
+        "likes": 1,
+        "reposts": 0
+      },
+      "persona": "mistersql",
+      "schemaVersion": 1,
+      "socialKind": "post",
+      "source": "mastodon",
+      "sourceId": "111047507563387581",
+      "visibility": "public"
+    },
+    {
       "canonicalUrl": "https://mastodon.social/@mistersql/111048648800173508",
       "contentHtml": "<p>Make loons sound reasonable by letting an AI speak for them</p><p>Ask questions and get a nice bot to role place nasty people in the style of a nasty person.</p><p><a href=\"https://www.chat2024.com\" rel=\"nofollow noopener\">https://www.chat2024.com</a></p>",
       "contentText": "Make loons sound reasonable by letting an AI speak for them\nAsk questions and get a nice bot to role place nasty people in the style of a nasty person.\nhttps://www.chat2024.com",
@@ -25139,7 +25190,7 @@
       "date": "2023-09-27T14:41:21+00:00",
       "language": "en",
       "metrics": {
-        "likes": 3,
+        "likes": 2,
         "reposts": 0
       },
       "persona": "mistersql",
@@ -27682,7 +27733,7 @@
       "date": "2023-11-02T03:52:40+00:00",
       "language": "en",
       "metrics": {
-        "likes": 1,
+        "likes": 0,
         "reposts": 0
       },
       "persona": "mistersql",
@@ -29364,7 +29415,7 @@
       "date": "2023-11-17T13:59:47+00:00",
       "language": "en",
       "metrics": {
-        "likes": 49,
+        "likes": 48,
         "reposts": 12
       },
       "persona": "mistersql",

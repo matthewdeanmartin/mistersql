@@ -385,3 +385,39 @@ def load_and_validate(output: Path) -> dict[str, Any]:
         "corpusSha256": manifest["corpusSha256"],
         "privateValuesEmitted": False,
     }
+
+
+def refresh_mastodon_records(
+    mastodon_records: Iterable[dict[str, Any]], output: Path, mastodon_digest: str
+) -> dict[str, Any]:
+    """Replace Mastodon records while carrying every validated Twitter record through unchanged."""
+    load_and_validate(output)
+    manifest_path = output / "manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    source_digests = manifest["sourceDatasetSha256"]
+    if not isinstance(source_digests, dict) or not {"twitter", "mastodon"} <= set(source_digests):
+        raise PublicCorpusError("existing corpus lacks source provenance required for a Mastodon refresh")
+
+    twitter_records: list[dict[str, Any]] = []
+    for target in sorted((output / "records" / "twitter").glob("*.json")):
+        shard = json.loads(target.read_text(encoding="utf-8"))
+        twitter_records.extend(shard["records"])
+
+    clean_mastodon = [public_record(record) for record in mastodon_records]
+    if any(record["source"] != "mastodon" for record in clean_mastodon):
+        raise PublicCorpusError("Mastodon refresh contains a non-Mastodon record")
+
+    combined = [*twitter_records, *clean_mastodon]
+    updated_digests = dict(source_digests)
+    updated_digests["mastodon"] = mastodon_digest
+    result = write_corpus(combined, output, updated_digests)
+
+    load_and_validate(output)
+    refreshed_twitter: list[dict[str, Any]] = []
+    for target in sorted((output / "records" / "twitter").glob("*.json")):
+        shard = json.loads(target.read_text(encoding="utf-8"))
+        refreshed_twitter.extend(shard["records"])
+    if refreshed_twitter != twitter_records:
+        raise PublicCorpusError("Mastodon refresh changed existing Twitter records")
+    result["twitterRecordsPreserved"] = len(twitter_records)
+    return result

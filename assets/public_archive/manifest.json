@@ -1,14 +1,14 @@
 {
-  "corpusSha256": "c05da68d9d9597b2dbea69941e71d9a1c62ec28a7a347589122e4a8ef172a9af",
+  "corpusSha256": "7ed97b3638114604d78778fc41d5ddd43f853da8cd2e77559cf2ef63d93f1594",
   "corpusVersion": 1,
-  "records": 15285,
+  "records": 15588,
   "recordsBySource": {
-    "mastodon": 4800,
+    "mastodon": 5103,
     "twitter": 10485
   },
   "schemaVersion": 1,
   "sourceDatasetSha256": {
-    "mastodon": "2e57f0ffeadc0d5a69058637ef1c124f69b963b2b04f230b766fa20132ae2294",
+    "mastodon": "d9d7ab87b004ee4490b33348317cfb123cc02def6d1b5fa4d7e63be084709ec7",
     "twitter": "ec7987cd37d781c655dd3ac555519744269e194f04479bf1fce44f6feeccfcb2"
   }
 }

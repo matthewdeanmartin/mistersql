@@ -39,6 +39,25 @@ aggregate counts and hashes only.
 Re-run the same command immediately. A deterministic result reports
 `changed: 0`. Any change must be understood before publication.
 
+## Refresh Mastodon only
+
+When Twitter should stay frozen, use the Mastodon-only target instead of
+`promote-public-corpus`:
+
+```sh
+make update-mastodon-corpus \
+  MASTODON_ARCHIVE=/absolute/path/outside/mistersql/mastodon-archive.zip \
+  PERSONA=mistersql \
+  OWNER_CONTROLLED=YES
+```
+
+This validates the current public corpus, reads only the Mastodon archive, and
+rebuilds the Mastodon records while preserving every existing Twitter record
+and its source digest. It verifies the Twitter records are unchanged and
+validates the resulting corpus before reporting aggregate counts. The archive
+must be a full owner-controlled Mastodon export; the one-post importer remains
+disabled.
+
 ## Validate and build
 
 ```sh
@@ -64,6 +83,6 @@ Review `git status --short`, the code diff, the manifest, shard names, and
 aggregate sizes. Confirm that `git ls-files '*.zip' '*.tgz' '*.tar.gz'` is
 empty. Then the operator—not an agent—may choose what to stage and commit.
 
-Periodic full-archive refreshes use the same promotion command. The future
-single-post Mastodon path remains paused and will use a bounded incremental
-lane rather than rewriting the historical corpus.
+Use the Mastodon-only refresh when Twitter is frozen. Use the full promotion
+command only when refreshing both source archives. The single-post Mastodon
+path remains paused.

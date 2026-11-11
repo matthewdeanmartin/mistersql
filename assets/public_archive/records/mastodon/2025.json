@@ -109,7 +109,7 @@
     },
     {
       "canonicalUrl": "https://mastodon.social/@mistersql/113767362162242973",
-      "contentHtml": "<p><a href=\"https://mastodon.social/@AlSweigart\" rel=\"nofollow noopener\">@AlSweigart</a> (almost)Never used a named tuple sounds sensible...<a href=\"https://snarky.ca/dont-use-named-tuples-in-new-apis/\" rel=\"nofollow noopener\">https://snarky.ca/dont-use-named-tuples-in-new-apis/</a></p>",
+      "contentHtml": "<p><a href=\"https://mastodon.social/@AlSweigart\" rel=\"nofollow noopener\">@AlSweigart</a> (almost)Never used a named tuple sounds sensible...https://snarky.ca/dont-use-named-tuples-in-new-apis/</p>",
       "contentText": "@AlSweigart (almost)Never used a named tuple sounds sensible...https://snarky.ca/dont-use-named-tuples-in-new-apis/",
       "date": "2025-01-04T00:56:21+00:00",
       "language": "en",
@@ -718,6 +718,23 @@
       "tags": [
         "govtech"
       ],
+      "visibility": "public"
+    },
+    {
+      "canonicalUrl": "https://mastodon.social/@mistersql/113805393593049129",
+      "contentHtml": "<p><a href=\"https://social.benlopatin.com/@bennylope\" rel=\"nofollow noopener\">@bennylope</a> And was your quality okay?</p>",
+      "contentText": "@bennylope And was your quality okay?",
+      "date": "2025-01-10T18:08:15+00:00",
+      "language": "en",
+      "metrics": {
+        "likes": 0,
+        "reposts": 0
+      },
+      "persona": "mistersql",
+      "schemaVersion": 1,
+      "socialKind": "post",
+      "source": "mastodon",
+      "sourceId": "113805393593049129",
       "visibility": "public"
     },
     {
@@ -2221,6 +2238,23 @@
       "tags": [
         "usgovtech"
       ],
+      "visibility": "public"
+    },
+    {
+      "canonicalUrl": "https://mastodon.social/@mistersql/113957223584133839",
+      "contentHtml": "<p>@anandphilipc@sigmoid.social TODO.md file in the docs folder works best for me doing 1 person side project in the open. For a big team, any ticket tracker will do.</p>",
+      "contentText": "@anandphilipc@sigmoid.social TODO.md file in the docs folder works best for me doing 1 person side project in the open. For a big team, any ticket tracker will do.",
+      "date": "2025-02-06T13:40:36+00:00",
+      "language": "en",
+      "metrics": {
+        "likes": 1,
+        "reposts": 0
+      },
+      "persona": "mistersql",
+      "schemaVersion": 1,
+      "socialKind": "post",
+      "source": "mastodon",
+      "sourceId": "113957223584133839",
       "visibility": "public"
     },
     {
@@ -6380,7 +6414,7 @@
       "date": "2025-05-23T22:40:13+00:00",
       "language": "en",
       "metrics": {
-        "likes": 138,
+        "likes": 137,
         "reposts": 79
       },
       "persona": "mistersql",
@@ -6397,7 +6431,7 @@
       "date": "2025-05-24T23:13:33+00:00",
       "language": "en",
       "metrics": {
-        "likes": 232,
+        "likes": 227,
         "reposts": 103
       },
       "persona": "mistersql",
@@ -10046,7 +10080,7 @@
       "language": "en",
       "metrics": {
         "likes": 8,
-        "reposts": 20
+        "reposts": 19
       },
       "persona": "mistersql",
       "schemaVersion": 1,
@@ -10561,7 +10595,7 @@
       "language": "en",
       "metrics": {
         "likes": 1,
-        "reposts": 1
+        "reposts": 0
       },
       "persona": "mistersql",
       "schemaVersion": 1,
@@ -11376,7 +11410,7 @@
       "language": "en",
       "metrics": {
         "likes": 3,
-        "reposts": 1
+        "reposts": 0
       },
       "persona": "mistersql",
       "schemaVersion": 1,
@@ -14334,7 +14368,7 @@
       "language": "en",
       "metrics": {
         "likes": 3,
-        "reposts": 1
+        "reposts": 0
       },
       "persona": "mistersql",
       "schemaVersion": 1,
@@ -15724,6 +15758,23 @@
         "pypi",
         "python"
       ],
+      "visibility": "public"
+    },
+    {
+      "canonicalUrl": "https://mastodon.social/@mistersql/115411871932048939",
+      "contentHtml": "<p><a href=\"https://social.marxist.network/@yogthos\" rel=\"nofollow noopener\">@yogthos</a> They need to get Atuin. It is life changing</p>",
+      "contentText": "@yogthos They need to get Atuin. It is life changing",
+      "date": "2025-10-21T11:16:49+00:00",
+      "language": "en",
+      "metrics": {
+        "likes": 1,
+        "reposts": 0
+      },
+      "persona": "mistersql",
+      "schemaVersion": 1,
+      "socialKind": "post",
+      "source": "mastodon",
+      "sourceId": "115411871932048939",
       "visibility": "public"
     },
     {
@@ -21064,7 +21115,7 @@
           "sourceId": "115758269694731376"
         },
         {
-          "contentHtml": "<p>LINKS = (<br>(&#x27;Dan Hon&#x27;, &#x27;<a href=\"https://newsletter.danhon.com/\" rel=\"nofollow noopener\">https://newsletter.danhon.com/</a>&#x27;),<br>(&#x27;Alex Howard&#x27;,&#x27;<a href=\"https://civic-texts.ghost.io/\" rel=\"nofollow noopener\">https://civic-texts.ghost.io/</a>&#x27;),<br>(&#x27;Jennifer Pahlka&#x27;, &#x27;<a href=\"https://www.eatingpolicy.com/\" rel=\"nofollow noopener\">https://www.eatingpolicy.com/</a>&#x27;),<br>(&#x27;Joshua Tauberer&#x27;,&#x27;<a href=\"https://joshuatauberer.medium.com/\" rel=\"nofollow noopener\">https://joshuatauberer.medium.com/</a>&#x27;),<br>(&#x27;Waldo Jaquith&#x27;, &#x27;<a href=\"https://waldo.jaquith.org/\" rel=\"nofollow noopener\">https://waldo.jaquith.org/</a>&#x27;),<br>(&#x27;Hana Schank&#x27;,&#x27;<a href=\"https://hanaschank.com/essays/\" rel=\"nofollow noopener\">https://hanaschank.com/essays/</a>&#x27;),<br>(&#x27;Marina Nitze&#x27;,&#x27;<a href=\"https://www.hackyourbureaucracy.com/\" rel=\"nofollow noopener\">https://www.hackyourbureaucracy.com/</a>&#x27;),<br>(&#x27;Dave Guarino&#x27;, &#x27;<a href=\"https://daveguarino.substack.com/\" rel=\"nofollow noopener\">https://daveguarino.substack.com/</a>&#x27;),<br>(&#x27;Cyd Harrell&#x27;,&#x27;<a href=\"https://cydharrell.wpcomstaging.com/writing/\" rel=\"nofollow noopener\">https://cydharrell.wpcomstaging.com/writing/</a>&#x27;),<br>(&#x27;Mark Headd&#x27;,&#x27;<a href=\"https://civic.io/\" rel=\"nofollow noopener\">https://civic.io/</a>&#x27;)<br>)</p>",
+          "contentHtml": "<p>LINKS = (<br>(&#x27;Dan Hon&#x27;, &#x27;<a href=\"https://newsletter.danhon.com/&#x27;\" rel=\"nofollow noopener\">https://newsletter.danhon.com/&#x27;</a>),<br>(&#x27;Alex Howard&#x27;,&#x27;<a href=\"https://civic-texts.ghost.io/&#x27;\" rel=\"nofollow noopener\">https://civic-texts.ghost.io/&#x27;</a>),<br>(&#x27;Jennifer Pahlka&#x27;, &#x27;<a href=\"https://www.eatingpolicy.com/&#x27;\" rel=\"nofollow noopener\">https://www.eatingpolicy.com/&#x27;</a>),<br>(&#x27;Joshua Tauberer&#x27;,&#x27;<a href=\"https://joshuatauberer.medium.com/&#x27;\" rel=\"nofollow noopener\">https://joshuatauberer.medium.com/&#x27;</a>),<br>(&#x27;Waldo Jaquith&#x27;, &#x27;<a href=\"https://waldo.jaquith.org/&#x27;\" rel=\"nofollow noopener\">https://waldo.jaquith.org/&#x27;</a>),<br>(&#x27;Hana Schank&#x27;,&#x27;<a href=\"https://hanaschank.com/essays/&#x27;\" rel=\"nofollow noopener\">https://hanaschank.com/essays/&#x27;</a>),<br>(&#x27;Marina Nitze&#x27;,&#x27;<a href=\"https://www.hackyourbureaucracy.com/&#x27;\" rel=\"nofollow noopener\">https://www.hackyourbureaucracy.com/&#x27;</a>),<br>(&#x27;Dave Guarino&#x27;, &#x27;<a href=\"https://daveguarino.substack.com/&#x27;\" rel=\"nofollow noopener\">https://daveguarino.substack.com/&#x27;</a>),<br>(&#x27;Cyd Harrell&#x27;,&#x27;<a href=\"https://cydharrell.wpcomstaging.com/writing/&#x27;\" rel=\"nofollow noopener\">https://cydharrell.wpcomstaging.com/writing/&#x27;</a>),<br>(&#x27;Mark Headd&#x27;,&#x27;<a href=\"https://civic.io/&#x27;\" rel=\"nofollow noopener\">https://civic.io/&#x27;</a>)<br>)</p>",
           "contentText": "LINKS = (\n('Dan Hon', 'https://newsletter.danhon.com/'),\n('Alex Howard','https://civic-texts.ghost.io/'),\n('Jennifer Pahlka', 'https://www.eatingpolicy.com/'),\n('Joshua Tauberer','https://joshuatauberer.medium.com/'),\n('Waldo Jaquith', 'https://waldo.jaquith.org/'),\n('Hana Schank','https://hanaschank.com/essays/'),\n('Marina Nitze','https://www.hackyourbureaucracy.com/'),\n('Dave Guarino', 'https://daveguarino.substack.com/'),\n('Cyd Harrell','https://cydharrell.wpcomstaging.com/writing/'),\n('Mark Headd','https://civic.io/')\n)",
           "date": "2025-12-21T15:30:57+00:00",
           "depth": 1,

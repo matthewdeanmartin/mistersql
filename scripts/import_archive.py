@@ -32,6 +32,7 @@ from social_archive.mastodon import (
 from social_archive.public_corpus import (
     PublicCorpusError,
     load_and_validate as validate_public_corpus_data,
+    refresh_mastodon_records,
     write_corpus,
 )
 
@@ -257,6 +258,33 @@ def promote_public_corpus(args: argparse.Namespace) -> int:
     return 0
 
 
+def update_mastodon_corpus(args: argparse.Namespace) -> int:
+    path = private_input_path(args.archive)
+    if not zipfile.is_zipfile(path):
+        raise SafetyError("input is not a ZIP archive")
+    result = normalize_mastodon(
+        path,
+        persona=args.persona,
+        owner_controlled=args.owner_controlled,
+    )
+    report = refresh_mastodon_records(
+        result.objects,
+        public_corpus_path(),
+        result.source_sha256,
+    )
+    import_report = result.report()
+    report["recordsBySource"] = {
+        "mastodon": len(result.objects),
+        "twitter": report["twitterRecordsPreserved"],
+    }
+    report["mastodonExcluded"] = import_report["excluded"]
+    report["mastodonExclusionReasons"] = import_report["exclusionReasons"]
+    report["rawArchivesCopied"] = False
+    report["twitterArchiveRead"] = False
+    print(json.dumps(report, indent=2, sort_keys=True))
+    return 0
+
+
 def validate_public_corpus() -> int:
     print(json.dumps(validate_public_corpus_data(public_corpus_path()), indent=2, sort_keys=True))
     return 0
@@ -315,6 +343,13 @@ def parser() -> argparse.ArgumentParser:
     promote.add_argument("--assume-twitter-public", action="store_true")
     promote.add_argument("--owner-controlled", action="store_true")
 
+    update_mastodon = subcommands.add_parser(
+        "update-mastodon", help="refresh Mastodon while preserving the current Twitter corpus"
+    )
+    update_mastodon.add_argument("--archive", required=True)
+    update_mastodon.add_argument("--persona", required=True)
+    update_mastodon.add_argument("--owner-controlled", action="store_true")
+
     subcommands.add_parser("validate-public", help="validate the tracked public-only corpus")
     return result
 
@@ -349,6 +384,10 @@ def main(argv: list[str] | None = None) -> int:
             return not_implemented("single-post ingest")
         if args.command == "promote-public":
             return promote_public_corpus(args)
+        if args.command == "update-mastodon":
+            if not args.owner_controlled:
+                raise SafetyError("Mastodon refresh requires --owner-controlled")
+            return update_mastodon_corpus(args)
         if args.command == "validate-public":
             return validate_public_corpus()
     except (

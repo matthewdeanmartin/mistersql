@@ -25,7 +25,7 @@ OVERRIDES ?=
 TWITTER_ARCHIVE ?=
 MASTODON_ARCHIVE ?=
 
-.PHONY: help check-tools serve build test archive-check archive-schema import-archive stage-archive resolve-links preview-archive promote-public-corpus validate-public-corpus ingest-one
+.PHONY: help check-tools serve build test archive-check archive-schema import-archive stage-archive resolve-links preview-archive promote-public-corpus update-mastodon-corpus validate-public-corpus ingest-one
 
 help: ## Show available targets.
 	@echo "check-tools        Confirm Hugo and uv"
@@ -39,6 +39,7 @@ help: ## Show available targets.
 	@echo "resolve-links      Cache unresolved public t.co redirects once"
 	@echo "preview-archive    Compile ignored Hugo drafts for make serve"
 	@echo "promote-public-corpus  Create tracked public-only canonical data"
+	@echo "update-mastodon-corpus Refresh Mastodon and preserve existing Twitter records"
 	@echo "validate-public-corpus Validate tracked data and reject tracked archives"
 	@echo "ingest-one         Reserved fail-closed Mastodon one-post importer"
 
@@ -129,6 +130,12 @@ promote-public-corpus: ## Promote reviewed Twitter and Mastodon records into tra
 		--owner-handle "$(OWNER_HANDLE)" \
 		--assume-twitter-public \
 		--owner-controlled
+
+update-mastodon-corpus: ## Refresh Mastodon records without reading or changing Twitter data.
+	@test -n "$(MASTODON_ARCHIVE)" || { echo "error: MASTODON_ARCHIVE=/path/outside/repo.zip is required" >&2; exit 2; }
+	@test -n "$(PERSONA)" || { echo "error: PERSONA=reviewed-owner-key is required" >&2; exit 2; }
+	@test "$(OWNER_CONTROLLED)" = YES || { echo "error: set OWNER_CONTROLLED=YES only for an owner-controlled Mastodon archive" >&2; exit 2; }
+	@$(UV) run python scripts/import_archive.py update-mastodon --archive "$(MASTODON_ARCHIVE)" --persona "$(PERSONA)" --owner-controlled
 
 validate-public-corpus: ## Validate tracked public data and ensure no raw archive is tracked.
 	@test -z "$$(git ls-files '*.zip' '*.tgz' '*.tar.gz')" || { echo "error: a raw archive is tracked by Git" >&2; exit 2; }
