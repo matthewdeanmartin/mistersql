@@ -1,0 +1,42 @@
+name: Validate workflows
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: workflow-lint-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  audit:
+    name: Audit workflows
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v7.1.0
+        with:
+          go-version: '1.27.5'
+          cache: false
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          version: '0.14.0'
+          enable-cache: false
+      - name: Check workflow syntax
+        run: |
+          go install github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
+          "$(go env GOPATH)/bin/actionlint"
+      - name: Verify action locks
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh extension install github/gh-actions-lock --pin v0.5.1
+          gh actions-lock --verify
+      - name: Audit workflow security
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: uvx --no-build zizmor==1.33.1 .github/workflows
