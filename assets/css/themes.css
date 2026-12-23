@@ -1,0 +1,63 @@
+/* The six themes: colour, type and measure only. social.css does the layout and
+   never names a colour or a font.
+
+   Each is modelled on something real, because a design that only avoids clichés
+   turns into the next one. House rules, checked by tests/test_site.py: no
+   gradients, no purple, no cream paper, no blur or glow, body text at 7:1
+   contrast and everything else at 4.5:1. Fonts are ones readers already have,
+   so nothing is downloaded and nobody is told who is reading. */
+
+/* Plain: a public-service page. Big, dark, unsurprising. */
+[data-theme="plain"] {
+  color-scheme: light;
+  --bg: #ffffff; --surface: #f3f4f5; --text: #15181a; --muted: #505a5f;
+  --line: #c9ced1; --link: #0b5cad; --link-hover: #083f77; --mark: #ffe58a;
+  --font: "Helvetica Neue", Helvetica, Arial, sans-serif; --heading: var(--font);
+  --size: 1.125rem; --leading: 1.5; --measure: 38rem;
+}
+
+/* Book: a paperback page. Serif, longer leading, neutral paper. */
+[data-theme="book"] {
+  color-scheme: light;
+  --bg: #f8f8f7; --surface: #ececea; --text: #1f1f1f; --muted: #585856;
+  --line: #d2d2cf; --link: #234b7a; --link-hover: #14304f; --mark: #f3e29a;
+  --font: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif; --heading: var(--font);
+  --size: 1.1875rem; --leading: 1.62; --measure: 36rem;
+}
+
+/* Timeline: the 2012 social feed these posts were written in. Compact, boxed. */
+[data-theme="timeline"] {
+  color-scheme: light;
+  --bg: #e6ecf0; --column: #ffffff; --surface: #f1f5f7; --text: #14171a; --muted: #536471;
+  --line: #d5dee3; --link: #0a66a8; --link-hover: #084b7c; --mark: #ffe9a3;
+  --font: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif; --heading: var(--font);
+  --size: 1rem; --leading: 1.42; --measure: 37rem; --card-gap: .9rem; --gutter: 1rem;
+}
+
+/* Manual: a printed reference manual. Dense, wide, ruled, sans over serif. */
+[data-theme="manual"] {
+  color-scheme: light;
+  --bg: #fdfdfd; --surface: #e9edf1; --text: #1b1f23; --muted: #4d5760;
+  --line: #9aa5ae; --link: #0f4c81; --link-hover: #0a3357; --mark: #ffe08a;
+  --font: Cambria, "Palatino Linotype", Palatino, "Times New Roman", serif;
+  --heading: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
+  --size: 1.0625rem; --leading: 1.45; --measure: 42rem; --card-gap: 1rem;
+}
+
+/* Night: an e-reader with the lamp off. Soft grey on grey, nothing glows. */
+[data-theme="night"] {
+  color-scheme: dark;
+  --bg: #1c1e20; --surface: #282b2e; --text: #d6d8da; --muted: #a0a6ab;
+  --line: #3d4246; --link: #9cc3e6; --link-hover: #c3dcf2; --mark: #5c5220;
+  --font: "Helvetica Neue", Helvetica, Arial, sans-serif; --heading: var(--font);
+  --size: 1.125rem; --leading: 1.58; --measure: 37rem;
+}
+
+/* Large print: the large-print shelf. Wide letters, heavy rules, no pale text. */
+[data-theme="large"] {
+  color-scheme: light;
+  --bg: #ffffff; --surface: #eeeeee; --text: #000000; --muted: #262626;
+  --line: #000000; --link: #003e9c; --link-hover: #000000; --mark: #ffe14d;
+  --font: "Atkinson Hyperlegible", Verdana, Tahoma, sans-serif; --heading: var(--font);
+  --size: 1.5rem; --leading: 1.6; --measure: 46rem; --card-gap: 2.2rem;
+}

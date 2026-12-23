@@ -1,0 +1,5 @@
+{{ with site.GetPage "/years" }}
+  <ul class="link-row">
+    {{ range sort .Sections "Params.period" "desc" }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}
+  </ul>
+{{ end }}

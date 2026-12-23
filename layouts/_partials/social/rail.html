@@ -1,0 +1,18 @@
+<section>
+  <h2>{{ site.Params.author | default site.Title }}</h2>
+  <p>{{ site.Params.description }}</p>
+</section>
+
+<nav aria-labelledby="rail-years">
+  <h2 id="rail-years">By year</h2>
+  {{ partial "social/year-links.html" . }}
+</nav>
+
+<nav aria-labelledby="rail-tags">
+  <h2 id="rail-tags">Common tags</h2>
+  <ul class="link-row">
+    {{ range first 12 site.Taxonomies.tags.ByCount }}
+      <li><a href="{{ .Page.RelPermalink }}">#{{ .Page.LinkTitle }}</a></li>
+    {{ end }}
+  </ul>
+</nav>

@@ -1,0 +1,19 @@
+{{ define "main" }}
+  {{ $periods := partialCached "func/periods.html" site }}
+  <header class="feed-heading">
+    <h1>{{ .Title }}</h1>
+    {{ if eq .Params.listKind "month" }}
+      <p><a href="{{ .Parent.RelPermalink }}">All of {{ .Parent.Title }}</a></p>
+    {{ else if .Params.period }}
+      <p>{{ len (index $periods .Params.period | default slice) }} posts and threads. <a href="{{ relURL "search/" }}?year={{ .Title }}">Search {{ .Title }}</a></p>
+    {{ end }}
+  </header>
+  {{ if ne .Params.listKind "month" }}
+    <ul class="count-list">
+      {{ range sort .Sections "Params.period" (cond (eq .Params.period nil) "desc" "asc") }}
+        <li><a href="{{ .RelPermalink }}">{{ .Title }}</a> <span>{{ len (index $periods .Params.period | default slice) }}</span></li>
+      {{ end }}
+    </ul>
+  {{ end }}
+  {{ with partial "func/pager.html" . }}{{ partial "social/feed.html" . }}{{ end }}
+{{ end }}

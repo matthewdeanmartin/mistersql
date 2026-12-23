@@ -1,0 +1,14 @@
+{{/*
+  "index" or "noindex" for a page. The sitemap leaves out every noindex page, so
+  none is both advertised and refused.
+
+  Not indexed: a tag used once (its page only repeats one post), month pages
+  (their year page covers them), search, and the 404 page. A post whose text is
+  already on another page says so with its canonical link instead; adding
+  noindex would tell a search engine two different things.
+*/}}
+{{ $answer := "index" }}
+{{ if and (eq .Kind "term") (lt (len .RegularPages) 2) }}{{ $answer = "noindex" }}{{ end }}
+{{ if in (slice "month" "search") .Params.listKind }}{{ $answer = "noindex" }}{{ end }}
+{{ if eq .Kind "404" }}{{ $answer = "noindex" }}{{ end }}
+{{ return $answer }}

@@ -1,12 +1,6 @@
 {{ define "main" }}
-  <header class="feed-heading">
-    <div>
-      <h1>Archive</h1>
-      <p>The complete chronological archive is the home timeline.</p>
-    </div>
-  </header>
+  <header class="feed-heading"><h1>All posts</h1></header>
   <div class="feed-intro prose">
-    <p>Browse every preserved post and thread in the main timeline.</p>
-    <p><a class="rail-button" href="{{ site.Home.RelPermalink }}">Open the archive</a></p>
+    <p><a href="{{ site.Home.RelPermalink }}">Newest first</a>, <a href="{{ relURL "years/" }}">by year</a>, <a href="{{ relURL "threads/" }}">threads only</a>, or <a href="{{ relURL "search/" }}">search</a>.</p>
   </div>
 {{ end }}

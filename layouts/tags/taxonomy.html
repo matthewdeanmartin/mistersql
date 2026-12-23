@@ -1,16 +1,16 @@
 {{ define "main" }}
-  <header class="feed-heading">
-    <div>
-      <h1>{{ .Title }}</h1>
-      {{ with .Description }}<p>{{ . }}</p>{{ end }}
-    </div>
-  </header>
-  {{ with .Content }}<div class="feed-intro prose">{{ . }}</div>{{ end }}
-  <nav class="tag-directory" aria-label="Blog hashtags">
-    {{ range .Data.Terms.ByCount }}
-      <a href="{{ .Page.RelPermalink }}"><span>#{{ .Page.LinkTitle }}</span><small>{{ .Count }}</small></a>
-    {{ else }}
-      <p class="empty-feed">No hashtags yet.</p>
-    {{ end }}
-  </nav>
+  {{ $common := slice }}{{ $once := slice }}
+  {{ range .Data.Terms.ByCount }}
+    {{ if gt .Count 1 }}{{ $common = $common | append . }}{{ else }}{{ $once = $once | append . }}{{ end }}
+  {{ end }}
+  <header class="feed-heading"><h1>{{ .Title }}</h1></header>
+  <ul class="count-list">
+    {{ range $common }}<li><a href="{{ .Page.RelPermalink }}">#{{ .Page.LinkTitle }}</a> <span>{{ .Count }}</span></li>{{ end }}
+  </ul>
+  {{ with $once }}
+    <details class="once-tags">
+      <summary>{{ len . }} tags used once</summary>
+      <ul class="link-row">{{ range . }}<li><a href="{{ .Page.RelPermalink }}">#{{ .Page.LinkTitle }}</a></li>{{ end }}</ul>
+    </details>
+  {{ end }}
 {{ end }}

@@ -1,0 +1,6 @@
+{{/* A page is its own canonical, including page 129 of a list. The exception is
+     a post whose exact text is published on another page here. */}}
+{{ $url := .page.Permalink }}
+{{ with .pager }}{{ if gt .PageNumber 1 }}{{ $url = absURL .URL }}{{ end }}{{ end }}
+{{ with .page.Params.duplicateOf }}{{ $url = absURL . }}{{ end }}
+{{ return $url }}

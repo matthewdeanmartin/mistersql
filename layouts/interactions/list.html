@@ -1,7 +1,5 @@
 {{ define "main" }}
-  <header class="feed-heading">
-    <div><h1>{{ .Title }}</h1><p>{{ .Description }}</p></div>
-  </header>
+  <header class="feed-heading"><h1>{{ .Title }}</h1></header>
   {{ with .Content }}<div class="feed-intro prose">{{ . }}</div>{{ end }}
   {{ $pages := where site.RegularPages "Section" "interactions" }}
   <section class="interaction-feed" aria-label="Interactions">

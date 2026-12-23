@@ -1,0 +1,23 @@
+{{ define "main" }}
+  {{ $years := slice }}
+  {{ with site.GetPage "/years" }}
+    {{ range sort .Sections "Params.period" "desc" }}
+      {{ $years = $years | append (dict "year" .Title "url" (.OutputFormats.Get "searchindex").RelPermalink) }}
+    {{ end }}
+  {{ end }}
+  <header class="feed-heading"><h1>Search</h1></header>
+  <noscript><p class="feed-intro">Search needs JavaScript. You can still browse <a href="{{ relURL "years/" }}">by year</a> or <a href="{{ relURL "tags/" }}">by tag</a>.</p></noscript>
+  <form id="search" class="search-form" role="search" hidden>
+    <label>Words or "exact phrase" <input type="search" name="q" autocomplete="off" required></label>
+    <label>Year
+      <select name="year"><option value="">All years</option>{{ range $years }}<option>{{ .year }}</option>{{ end }}</select>
+    </label>
+    <button>Search</button>
+  </form>
+  <p id="search-status" class="search-status" role="status"></p>
+  <ol id="search-results" class="search-results"></ol>
+  <button id="search-more" class="search-more" type="button" hidden>Show more</button>
+  <script id="search-years" type="application/json">{{ $years | jsonify | safeJS }}</script>
+  {{ $js := resources.Get "js/search.js" | minify | fingerprint }}
+  <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+{{ end }}

@@ -37,13 +37,3 @@
 {{- with site.Params.indieauth_github }}
 <link rel="me" href="{{ . }}" />
 {{- end }}
-
-{{/*
-  Styles for the webmention facepiles and replies. Linked here rather than via
-  the theme's `ananke.custom_css` parameter — see the note in hugo.toml: that
-  route silently drops the file on this theme version.
-*/}}
-{{- with resources.Get "css/webmentions.css" }}
-  {{- $css := . | minify | fingerprint }}
-<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}" />
-{{- end }}

@@ -1,0 +1,7 @@
+{{/* Threads of three posts or more. Two-post threads are mostly a post and an
+     afterthought, and would bury the ones worth sitting down to read. */}}
+{{ $long := slice }}
+{{ range where (partialCached "func/posts.html" site) "Params.socialKind" "storm" }}
+  {{ if ge (len .Params.socialParts) 3 }}{{ $long = $long | append . }}{{ end }}
+{{ end }}
+{{ return $long }}

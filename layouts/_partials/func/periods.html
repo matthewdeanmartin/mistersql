@@ -1,0 +1,8 @@
+{{/* Posts keyed by "2024" and by "2024-05". Call with partialCached. */}}
+{{ $s := newScratch }}
+{{ range $format := slice "2006" "2006-01" }}
+  {{ range (partialCached "func/posts.html" site).GroupByDate $format }}
+    {{ $s.SetInMap "periods" .Key .Pages }}
+  {{ end }}
+{{ end }}
+{{ return $s.Get "periods" }}

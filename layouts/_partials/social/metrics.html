@@ -1,0 +1,2 @@
+{{ if .likes }}<span>{{ .likes }} like{{ if ne (int .likes) 1 }}s{{ end }}</span>{{ end }}
+{{ if .reposts }}<span>{{ .reposts }} repost{{ if ne (int .reposts) 1 }}s{{ end }}</span>{{ end }}

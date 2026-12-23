@@ -1,0 +1,5 @@
+<div class="archive-poll">
+  <p><strong>Poll results</strong>{{ if .multiple }} (choose multiple){{ end }}</p>
+  <ol>{{ range .options }}<li><span>{{ .name }}</span> <span>{{ .votes }}</span></li>{{ end }}</ol>
+  <p>{{ .voters }} voters</p>
+</div>

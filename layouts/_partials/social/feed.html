@@ -1,0 +1,9 @@
+{{/* A pager's posts and its page links. */}}
+<section class="post-feed" aria-label="Posts">
+  {{ range .Pages }}
+    {{ partial "social/card.html" (dict "page" . "single" false) }}
+  {{ else }}
+    <p class="empty-feed">No posts here yet.</p>
+  {{ end }}
+</section>
+{{ partial "social/pager.html" . }}

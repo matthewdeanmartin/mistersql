@@ -1,13 +1,13 @@
 {{ define "main" }}
-  <header class="feed-heading feed-heading-back">
-    <a href="{{ .Parent.RelPermalink | default site.Home.RelPermalink }}" aria-label="Back to posts">←</a>
-    <div>
-      <h1>Post</h1>
-      <p>{{ .Date | time.Format "January 2, 2006" }}</p>
-    </div>
+  {{ $thread := .Params.socialParts }}
+  <header class="feed-heading">
+    <h1>{{ if .Params.hideTitle }}{{ cond (eq $thread nil) "Post" "Thread" }} from {{ .Date | time.Format "January 2, 2006" }}{{ else }}{{ .Title }}{{ end }}</h1>
+    {{ with $thread }}
+      {{ $words := 0 }}{{ range . }}{{ $words = add $words (countwords .contentText) }}{{ end }}
+      <p>{{ len . }} posts, {{ $words }} words</p>
+    {{ end }}
   </header>
   {{ partial "social/card.html" (dict "page" . "single" true) }}
   {{ partial "webmentions.html" . }}
   {{ partial "webmentions-live.html" . }}
 {{ end }}
-

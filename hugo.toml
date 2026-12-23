@@ -29,6 +29,18 @@ ignoreFiles = ['(?i)[/\\]posts[/\\]imported[/\\]']
     # feed Hugo generates from this site.
     limit = 80
 
+[taxonomies]
+  # Tags only. Hugo's default also builds an empty categories page.
+  tag = 'tags'
+
+[outputFormats]
+  # One per year, read by assets/js/search.js.
+  [outputFormats.searchindex]
+    mediaType = 'application/json'
+    baseName = 'search'
+    isPlainText = true
+    notAlternative = true
+
 [outputs]
   # Keep one site-wide RSS feed. Per-section and per-hashtag feeds multiply
   # build output without adding value to this archive.
@@ -60,6 +72,10 @@ ignoreFiles = ['(?i)[/\\]posts[/\\]imported[/\\]']
   allowContent = ['text/markdown', 'text/html']
 
 [params]
+  # What a first-time visitor sees, unless their device asks for dark, which gets
+  # `night`. One of the ids below. The themes are in assets/css/themes.css.
+  default_theme = 'plain'
+
   # Identity attached to every interaction page as a p-author h-card. Without
   # it, a receiver has nothing to attribute a like to and renders it as an
   # anonymous avatar — which is exactly what happened on the first real
@@ -84,12 +100,6 @@ ignoreFiles = ['(?i)[/\\]posts[/\\]imported[/\\]']
   # feels too slow.
   webmentions_live = false
 
-  # NOTE: the theme's `ananke.custom_css` route is deliberately not used here.
-  # It resolves entries through a partial (AnankeGetResource.html) that this
-  # version of the theme does not ship, so a missing resource is silently
-  # skipped and the stylesheet never reaches the bundle — no error, no warning.
-  # webmentions.css is linked from our own head-additions.html instead.
-
   # The site identity webmention.io assigned at sign-in.
   #
   # **This is the bare domain, not a path.** webmention.io keys on the domain,
@@ -108,6 +118,25 @@ ignoreFiles = ['(?i)[/\\]posts[/\\]imported[/\\]']
   # Half of the reciprocal rel="me" pair IndieAuth checks. The other half is
   # this site's URL in the GitHub profile's Website field; both are required.
   indieauth_github = 'https://github.com/matthewdeanmartin'
+
+  [[params.themes]]
+    id = 'plain'
+    name = 'Plain'
+  [[params.themes]]
+    id = 'book'
+    name = 'Book'
+  [[params.themes]]
+    id = 'timeline'
+    name = 'Timeline'
+  [[params.themes]]
+    id = 'manual'
+    name = 'Manual'
+  [[params.themes]]
+    id = 'night'
+    name = 'Night'
+  [[params.themes]]
+    id = 'large'
+    name = 'Large print'
 
 [caches]
   [caches.images]

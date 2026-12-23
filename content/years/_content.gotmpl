@@ -1,0 +1,26 @@
+{{/* One section per year and per month that has archived posts, plus the current
+     year so that a new post always has somewhere to appear. */}}
+{{ $adapter := . }}
+{{ $seen := newScratch }}
+{{ $seen.SetInMap "years" (string now.Year) true }}
+{{ range resources.Match "public_archive/records/*/*.json" }}
+  {{ range (. | transform.Unmarshal).records }}
+    {{ $date := time.AsTime .date }}
+    {{ $seen.SetInMap "years" ($date.Format "2006") true }}
+    {{ $seen.SetInMap "months" ($date.Format "2006-01") true }}
+  {{ end }}
+{{ end }}
+{{ range $year, $_ := $seen.Get "years" }}
+  {{ $adapter.AddPage (dict
+    "kind" "section" "path" $year "title" $year
+    "params" (dict "period" $year "listKind" "year")
+    "outputs" (slice "html" "searchindex")
+  ) }}
+{{ end }}
+{{ range $month, $_ := $seen.Get "months" }}
+  {{ $adapter.AddPage (dict
+    "kind" "section" "path" (replace $month "-" "/")
+    "title" ((time.AsTime (printf "%s-01" $month)).Format "January 2006")
+    "params" (dict "period" $month "listKind" "month")
+  ) }}
+{{ end }}

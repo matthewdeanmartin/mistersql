@@ -1,0 +1,15 @@
+{{- /* What search.js reads for one year. A post behind a content warning can be
+       found by its words, but carries the warning so results do not show them. */ -}}
+{{- $items := slice -}}
+{{- range index (partialCached "func/periods.html" site) .Params.period | default slice -}}
+  {{- $text := .Params.plainText | default (printf "%s %s" .Title .Plain) -}}
+  {{- $warning := .Params.contentWarning | default "" -}}
+  {{- range after 1 (.Params.socialParts | default slice) -}}
+    {{- $text = printf "%s\n%s" $text .contentText -}}
+    {{- $warning = $warning | default .contentWarning | default "" -}}
+  {{- end -}}
+  {{- $item := dict "u" .RelPermalink "d" (.Date.Format "2006-01-02") "t" $text -}}
+  {{- with $warning }}{{ $item = merge $item (dict "w" .) }}{{ end -}}
+  {{- $items = $items | append $item -}}
+{{- end -}}
+{{- $items | jsonify -}}

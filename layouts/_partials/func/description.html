@@ -1,0 +1,23 @@
+{{/* One sentence or two about this page and no other. A post behind a content
+     warning is described by its warning, never by its text. */}}
+{{ $author := site.Params.author | default site.Title }}
+{{ $d := "" }}
+{{ if .Params.contentWarning }}
+  {{ $d = printf "Content warning: %s. Posted by %s on %s." .Params.contentWarning $author (.Date.Format "January 2, 2006") }}
+{{ else if .Params.plainText }}
+  {{ $d = .Params.plainText }}
+  {{ range after 1 (.Params.socialParts | default slice) }}
+    {{ if and (lt (len $d) 160) (not .contentWarning) }}{{ $d = printf "%s %s" $d .contentText }}{{ end }}
+  {{ end }}
+{{ else if eq .Kind "term" }}
+  {{ $n := len .RegularPages }}
+  {{ $d = printf "%d post%s tagged #%s by %s." $n (cond (eq $n 1) "" "s") .LinkTitle $author }}
+{{ else if .Params.period }}
+  {{ $d = printf "%d posts and threads by %s from %s." (len (index (partialCached "func/periods.html" site) .Params.period | default slice)) $author .Title }}
+{{ else if .Description }}
+  {{ $d = .Description }}
+{{ else if .IsPage }}
+  {{ $d = .Plain }}
+{{ end }}
+{{ $d = strings.TrimSpace (replaceRE `\s+` " " ($d | default site.Params.description)) }}
+{{ return strings.Truncate 160 $d }}

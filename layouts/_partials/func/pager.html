@@ -1,0 +1,18 @@
+{{/*
+  The pager for a list page, or false when the page is not paginated.
+
+  Both <head> (canonical URL, title) and the page body need it, and Hugo keeps
+  whichever pager is asked for first. Asking here, and only here, is what keeps
+  the two in agreement.
+*/}}
+{{ $pager := false }}
+{{ if .IsHome }}
+  {{ $pager = .Paginate (partialCached "func/posts.html" site) }}
+{{ else if eq .Kind "term" }}
+  {{ $pager = .Paginate .RegularPages }}
+{{ else if and (eq .Kind "section") (eq .Section "threads") }}
+  {{ $pager = .Paginate (partialCached "func/threads.html" site) }}
+{{ else if .Params.period }}
+  {{ $pager = .Paginate (index (partialCached "func/periods.html" site) .Params.period | default slice) }}
+{{ end }}
+{{ return $pager }}

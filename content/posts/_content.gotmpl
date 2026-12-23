@@ -8,6 +8,26 @@
   pagination, tags, RSS, sitemaps, and single-page layouts remain unified.
 */}}
 {{ $adapter := . }}
+
+{{/*
+  The same text is sometimes posted to both networks, or twice. Keep every page,
+  but pick one per text for search engines: a thread over a lone post, then the
+  earliest. A thread is never a duplicate, since its later posts may differ.
+*/}}
+{{ $primary := newScratch }}
+{{ range resources.Match "public_archive/records/*/*.json" }}
+  {{ with . | transform.Unmarshal }}
+    {{ range .records }}
+      {{ $key := .contentText }}
+      {{ $mine := dict "id" .sourceId "path" (printf "posts/%s/%s/" .source .sourceId) "thread" (eq .socialKind "storm") "date" .date }}
+      {{ $held := index ($primary.Get "texts" | default dict) $key }}
+      {{ if or (not $held) (and $mine.thread (not $held.thread)) (and (eq $mine.thread $held.thread) (lt $mine.date $held.date)) }}
+        {{ $primary.SetInMap "texts" $key $mine }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+
 {{ range resources.Match "public_archive/records/*/*.json" }}
   {{ with . | transform.Unmarshal }}
       {{ range $record := .records }}
@@ -18,7 +38,14 @@
           "persona" $record.persona
           "sourceId" $record.sourceId
           "socialMetrics" $record.metrics
+          "plainText" $record.contentText
         }}
+        {{ $title := strings.Truncate 96 $record.contentText }}
+        {{ with $record.contentWarning }}{{ $title = printf "Content warning: %s" . }}{{ end }}
+        {{ $first := index ($primary.Get "texts") $record.contentText }}
+        {{ if and (eq $record.socialKind "post") (ne $first.id $record.sourceId) }}
+          {{ $params = collections.Merge $params (dict "duplicateOf" $first.path) }}
+        {{ end }}
         {{ with $record.canonicalUrl }}{{ $params = collections.Merge $params (dict "canonicalUrl" .) }}{{ end }}
         {{ with $record.language }}{{ $params = collections.Merge $params (dict "language" .) }}{{ end }}
         {{ with $record.tags }}{{ $params = collections.Merge $params (dict "tags" .) }}{{ end }}
@@ -28,7 +55,7 @@
 
         {{ $adapter.AddPage (dict
           "path" (printf "%s/%s" $record.source $record.sourceId)
-          "title" (strings.Truncate 96 $record.contentText)
+          "title" $title
           "dates" (dict "date" (time.AsTime $record.date))
           "params" $params
           "content" (dict "value" $record.contentHtml "mediaType" "text/html")

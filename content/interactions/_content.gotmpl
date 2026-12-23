@@ -65,7 +65,7 @@
     {{ $.AddPage (dict
       "path" $slug
       "title" $title
-      "date" (time.AsTime $record.published)
+      "dates" (dict "date" (time.AsTime $record.published))
       "params" (dict
         "interactionKind" $record.kind
         "interactionTarget" $record.target
