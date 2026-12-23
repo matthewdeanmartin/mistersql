@@ -35,6 +35,10 @@ __pycache__/
 # Hugo output is a GitHub Actions artifact, never canonical source data.
 /public/
 
+# Webmentions are fetched for each build and never committed, so that a mention
+# its author deletes does not live on in this repository's history.
+/data/webmentions/*.json
+
 # Raw social exports are private inputs and are never repository content.
 *.zip
 *.tgz

@@ -4,9 +4,9 @@
   Complements the build-time data in data/webmentions/ rather than replacing it.
   The two answer different questions:
 
-    build-time (webmentions.html)  — everything as of the last cron pull.
-                                     Works with JS off, is in the HTML source,
-                                     is archived in git. Up to 24h stale.
+    build-time (webmentions.html)  — everything as of the last daily build.
+                                     Works with JS off, is in the HTML source.
+                                     Up to 24h stale.
     runtime    (this file)         — everything webmention.io knows right now,
                                      including mentions that arrived minutes
                                      ago. Costs a request per page view and

@@ -59,7 +59,12 @@
     },
     {
       "type": "entry",
-      "author": { "type": "card", "name": "Dan Example", "photo": "", "url": "https://dan.example" },
+      "author": {
+        "type": "card",
+        "name": "Dan Example",
+        "photo": "",
+        "url": "https://dan.example"
+      },
       "url": "https://dan.example/blog/roundup",
       "published": "2026-08-05T13:00:00+00:00",
       "wm-received": "2026-08-05T13:00:02Z",
@@ -71,7 +76,12 @@
     },
     {
       "type": "entry",
-      "author": { "type": "card", "name": "Malformed", "photo": "", "url": "" },
+      "author": {
+        "type": "card",
+        "name": "Malformed",
+        "photo": "",
+        "url": ""
+      },
       "url": "https://nowhere.example/x",
       "published": "2026-08-05T14:00:00+00:00",
       "wm-received": "2026-08-05T14:00:00Z",
@@ -80,6 +90,47 @@
       "wm-target": "https://matthewdeanmartin.github.io/mistersql/posts/init/",
       "wm-protocol": "webmention",
       "wm-property": "bookmark-of"
+    },
+    {
+      "type": "entry",
+      "author": {
+        "type": "card",
+        "name": "Private Example",
+        "photo": "",
+        "url": "https://private.example"
+      },
+      "url": "https://private.example/1",
+      "published": "2026-08-05T12:15:00+00:00",
+      "wm-received": "2026-08-05T12:15:09Z",
+      "wm-id": 1006,
+      "wm-source": "https://private.example/1",
+      "wm-target": "https://matthewdeanmartin.github.io/mistersql/posts/init/",
+      "wm-protocol": "webmention",
+      "wm-property": "in-reply-to",
+      "content": {
+        "text": "SYNTHETIC PRIVATE TEXT"
+      },
+      "wm-private": true
+    },
+    {
+      "type": "entry",
+      "author": {
+        "type": "card",
+        "name": "Other Site Example",
+        "photo": "",
+        "url": "https://erin.example"
+      },
+      "url": "https://erin.example/1",
+      "published": "2026-08-05T12:15:00+00:00",
+      "wm-received": "2026-08-05T12:15:09Z",
+      "wm-id": 1007,
+      "wm-source": "https://erin.example/1",
+      "wm-target": "https://matthewdeanmartin.github.io/",
+      "wm-protocol": "webmention",
+      "wm-property": "in-reply-to",
+      "content": {
+        "text": "SYNTHETIC OTHER SITE TEXT"
+      }
     }
   ]
 }

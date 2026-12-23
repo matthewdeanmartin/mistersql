@@ -14,14 +14,6 @@
   line-height: 0;
 }
 
-.webmention-face img {
-  border-radius: 50%;
-  object-fit: cover;
-  width: 40px;
-  height: 40px;
-}
-
-/* An author with no photo gets their initial rather than a broken image. */
 .webmention-face-initial {
   display: inline-flex;
   align-items: center;

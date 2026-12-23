@@ -16,7 +16,7 @@
           <span class="interaction-icon" aria-hidden="true">{{ $icon }}</span>
           <div>
             <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
-            <a class="interaction-target" href="{{ .Params.interactionTarget }}" rel="nofollow ugc">{{ .Params.interactionExcerpt | default .Params.interactionTarget }}</a>
+            <a class="interaction-target" href="{{ .Params.interactionTarget }}" rel="nofollow ugc">{{ .Params.interactionTarget }}</a>
           </div>
         </article>
       {{ end }}

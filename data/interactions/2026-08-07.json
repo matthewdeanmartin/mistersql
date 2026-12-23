@@ -3,7 +3,6 @@
     "kind": "like",
     "target": "https://mastodon.social/@mistersql/117048683641823127",
     "targetAuthor": "mistersql",
-    "targetExcerpt": "IDEA: hugo, a community of people who are able to install and run hugo. Discuss common interest such as github, gitlab and cloudflare pages…",
     "text": "",
     "provider": "mastodon",
     "published": "2026-08-07T01:20:57.748Z"
@@ -12,7 +11,6 @@
     "kind": "repost",
     "target": "https://mas.to/@bascule/117050194612250334",
     "targetAuthor": "bascule@mas.to",
-    "targetExcerpt": "It took humanity 68 years to install 1TW solar capacity, which we reached in 2022.It took 2 years to double it to 2TW, which we did in Nove…",
     "text": "",
     "provider": "mastodon",
     "published": "2026-08-07T01:26:08.945Z"
@@ -21,7 +19,6 @@
     "kind": "repost",
     "target": "https://matthewdeanmartin.github.io/mistersql/posts/init/",
     "targetAuthor": "mistersql",
-    "targetExcerpt": "My First PostIntroduction Does it work?",
     "text": "",
     "provider": "rss",
     "published": "2026-08-07T03:15:36.631Z"
@@ -30,7 +27,6 @@
     "kind": "like",
     "target": "https://matthewdeanmartin.github.io/mistersql/posts/init/",
     "targetAuthor": "mistersql",
-    "targetExcerpt": "My First PostIntroduction Does it work?",
     "text": "",
     "provider": "rss",
     "published": "2026-08-07T03:15:39.575Z"

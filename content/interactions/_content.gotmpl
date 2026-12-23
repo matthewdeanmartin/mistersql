@@ -12,6 +12,11 @@
   what make the link machine-readable; without them a receiver sees a plain
   mention rather than a like.
 */}}
+{{/*
+  This page body is assembled as raw HTML, so Hugo does not escape it. Every
+  value taken from a record must go through htmlEscape, and a target must be a
+  web URL, or a stranger's text could become markup on this site.
+*/}}
 {{ $kindClass := dict
   "like" "u-like-of"
   "repost" "u-repost-of"
@@ -21,6 +26,10 @@
 
 {{ range $day, $records := hugo.Data.interactions }}
   {{ range $index, $record := $records }}
+    {{ if not (findRE `^https?://` $record.target 1) }}
+      {{ errorf "interaction %s-%d has a target that is not a web URL" $day (add $index 1) }}
+    {{ end }}
+    {{ $target := $record.target | htmlEscape }}
     {{ $class := index $kindClass $record.kind | default "u-mention-of" }}
     {{ $verb := index $kindVerb $record.kind | default "Mentioned" }}
 
@@ -46,9 +55,9 @@
           (printf `<img class="u-photo" src="%s" alt="" width="1" height="1" style="display:none">` site.Params.author_photo)) }}
 
     {{ $content := printf `<div class="h-entry">%s <a class="%s u-url" href="%s">%s</a></div>`
-        $author $class $record.target ($record.targetExcerpt | default $record.target) }}
+        $author $class $target $target }}
     {{ with $record.text }}
-      {{ $content = printf `%s<blockquote class="e-content p-name">%s</blockquote>` $content . }}
+      {{ $content = printf `%s<blockquote class="e-content p-name">%s</blockquote>` $content (. | htmlEscape) }}
     {{ end }}
 
     {{/* Path is relative to this section — prefixing "interactions/" here
@@ -62,7 +71,6 @@
         "interactionTarget" $record.target
         "interactionAuthor" $record.targetAuthor
         "interactionProvider" $record.provider
-        "interactionExcerpt" $record.targetExcerpt
       )
       "content" (dict "value" $content "mediaType" "text/html")
     ) }}

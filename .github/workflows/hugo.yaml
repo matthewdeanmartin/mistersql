@@ -3,6 +3,10 @@ on:
   push:
     branches:
       - main
+  schedule:
+    # Daily, to pick up new webmentions and drop deleted ones. Off the hour,
+    # because GitHub drops scheduled jobs when the top of the hour is congested.
+    - cron: '17 6 * * *'
   workflow_dispatch:
 permissions:
   contents: read
@@ -47,6 +51,13 @@ jobs:
             exit 2
           }
           uv run python scripts/import_archive.py validate-public
+
+      # Written into the build only, never committed. A failure here fails the
+      # build on purpose: the previous deployment stays up, mentions included.
+      - name: Fetch public webmentions
+        env:
+          WEBMENTION_IO_TOKEN: ${{ secrets.WEBMENTION_IO_TOKEN }}
+        run: uv run python scripts/pull_webmentions.py
 
       - name: Create a local tools directory
         run: |

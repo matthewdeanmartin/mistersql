@@ -14,8 +14,8 @@
 
   Both forms are published because senders disagree about which they look for,
   and the cost of advertising both is two lines. `webmention.io` is a hosted
-  receiver: it collects mentions of this site so that a scheduled job
-  (.github/workflows/webmentions.yaml) can pull them into data/webmentions/.
+  receiver: it collects mentions of this site, and each site build
+  (.github/workflows/hugo.yaml) fetches the public ones.
 
   IMPORTANT: the path segment below is the URL-encoded site identity that
   webmention.io assigns after sign-in — for a project site under a path, that

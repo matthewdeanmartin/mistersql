@@ -1,8 +1,8 @@
 {{/*
   webmentions.html — likes, reposts and replies collected for this page.
 
-  Data comes from data/webmentions/<slug>.json, written by
-  scripts/pull_webmentions.py on a schedule. The slug is derived here from
+  Data comes from data/webmentions/<slug>.json, fetched for each build by
+  scripts/pull_webmentions.py and never committed. The slug is derived here from
   .RelPermalink using the *same* rule the script applies to the mention's
   absolute target URL; the two must stay in lockstep or the lookup silently
   misses. See slug_for_target() in that script.
@@ -65,22 +65,15 @@
                back out of the range. */}}
           {{- $name := .author.name | compare.Default "Someone" -}}
           <article class="webmention-reply mb3 pb3 bb b--black-05">
+            {{/* Attribution and a link, never the reply's text: the words stay
+                 on their author's site, where they can edit or delete them. */}}
             <p class="f6 mb1">
               {{- with .author.url -}}
                 <a href="{{ . }}" rel="nofollow ugc">{{ $name }}</a>
               {{- else -}}
                 {{ $name }}
-              {{- end -}}
-              {{- with .url }} · <a href="{{ . }}" rel="nofollow ugc">link</a>{{ end -}}
+              {{- end }} <a href="{{ .url }}" rel="nofollow ugc">replied</a>
             </p>
-            {{/*
-              Plain text, never .content.html. This is untrusted input from
-              strangers: the pull script keeps only the text form, and this
-              template does not mark it safe, so Hugo escapes it. Both halves
-              are deliberate — either alone would be enough, and having both
-              means a change to one does not open a hole.
-            */}}
-            {{- with .content }}<p class="f5 lh-copy mv1">{{ . }}</p>{{ end }}
           </article>
         {{- end }}
       </div>

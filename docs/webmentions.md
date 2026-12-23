@@ -15,18 +15,31 @@ someone likes your post on their own blog
         ▼
 they send a webmention ──▶ webmention.io   (a hosted receiver; it listens, we can't)
                                 │
-                                │  scripts/pull_webmentions.py, daily on cron
+                                │  scripts/pull_webmentions.py, in every site build
                                 ▼
-                          data/webmentions/*.json   (committed to this repo)
+                          data/webmentions/*.json   (build-only, ignored by Git)
                                 │
                                 │  layouts/_partials/webmentions.html, at build time
                                 ▼
                           rendered under the post
 ```
 
-The scheduled job is the only always-on piece, and it runs on your own Actions
-minutes doing something you could do by hand. Nothing here needs a server of
-your own.
+`.github/workflows/hugo.yaml` does this on every push and once a day. Nothing
+here needs a server of your own, and nothing writes to the repository.
+
+## What is kept, and what is not
+
+- **Private mentions never enter the build.** The API token lists the whole
+  account, private mentions included, so it is used only to find which of this
+  site's pages have mentions. The mentions themselves come from queries without
+  the token, which webmention.io answers with public ones only.
+- **Only this site's pages.** The account also covers other sites on the same
+  domain; anything outside `baseURL` is ignored.
+- **No reply text and no photos.** A reply is shown as a name and a link.
+- **Deletions take effect.** Every build starts from nothing, so a mention gone
+  from webmention.io is gone from the site after the next daily build.
+- **Failure keeps the old site.** If webmention.io cannot be read, the build
+  fails and the last deployment stays up.
 
 ## One-time setup
 
@@ -54,7 +67,7 @@ These are the steps that are easy to get subtly wrong, so they are written out.
    - Add the token as a repository secret named `WEBMENTION_IO_TOKEN`
      (Settings → Secrets and variables → Actions). It must never be committed.
 
-5. **Run the job once by hand** — Actions → *Pull webmentions* → *Run workflow* —
+5. **Run the job once by hand** — Actions → *Build and deploy* → *Run workflow* —
    to confirm the token works before trusting the schedule.
 
 ## The URL problem, worth deciding early
@@ -71,28 +84,19 @@ either way; only the timing matters.
 ## Trying it without waiting for real mentions
 
 ```bash
-python scripts/pull_webmentions.py --dry-run --fixture tests/sample-mentions.json
+uv run python scripts/pull_webmentions.py --fixture tests/sample-mentions.json
+make serve
 ```
 
-Prints what it would write, needs no token. Drop `--dry-run` to actually write
-the fixture data and view it with `hugo server`; then
-`rm -f data/webmentions/*.json` to get back to a clean state.
-
-The fixture deliberately contains a reply whose HTML carries a `<script>` tag
-and a mention with an unrecognised property, so that two behaviours are provable:
-untrusted HTML never reaches the page (the script keeps only the plain-text form,
-*and* the template does not mark it safe), and unknown interaction types are
-dropped rather than rendered blindly.
-
-Running the script twice against the same input must write nothing the second
-time. That is what lets the workflow skip empty commits, and therefore skip
-pointless deploys.
+This needs no token. The fixture includes a private mention, one for another
+site and one with an unknown type, none of which should appear. `make test`
+checks the same rules. The generated files are ignored by Git; remove them with
+`rm -f data/webmentions/*.json`.
 
 ## What renders
 
-- **Likes and reposts** — small avatar facepiles. An author with no photo gets
-  their initial.
-- **Replies** — attribution plus plain text.
+- **Likes and reposts** — a row of initials linking to each author.
+- **Replies** — the author's name and a link to the reply.
 - **Mentions** — a plain list of links, kept separate because a bare link is not
   a stated opinion.
 - **Nothing at all** when a page has no mentions. A post nobody has mentioned

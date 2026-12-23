@@ -74,8 +74,8 @@ ignoreFiles = ['(?i)[/\\]posts[/\\]imported[/\\]']
 
   # Fetch webmention counts in the browser as well as at build time.
   #
-  # The static data (data/webmentions/, pulled daily) is the primary source: it
-  # works with JS off, is in the HTML, and is archived in git. This adds a live
+  # The static data (data/webmentions/, fetched by the daily build) is the primary source: it
+  # works with JS off and is in the HTML. This adds a live
   # check on top, which only speaks up when webmention.io knows about MORE
   # mentions than the last build captured.
   #
