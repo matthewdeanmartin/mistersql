@@ -1,7 +1,9 @@
 name: Validate workflows
 on:
   pull_request:
+    paths: ['.github/**']
   push:
+    paths: ['.github/**']
     branches: [main]
   workflow_dispatch:
 permissions:
