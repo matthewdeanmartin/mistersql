@@ -1,6 +1,11 @@
-{{/* A pager's posts and its page links. */}}
 <section class="post-feed" aria-label="Posts">
+  {{ $day := "" }}
   {{ range .Pages }}
+    {{ $date := .Date | time.Format "January 2, 2006" }}
+    {{ if ne $day $date }}
+      <h2 class="day">{{ $date }}</h2>
+      {{ $day = $date }}
+    {{ end }}
     {{ partial "social/card.html" (dict "page" . "single" false) }}
   {{ else }}
     <p class="empty-feed">No posts here yet.</p>

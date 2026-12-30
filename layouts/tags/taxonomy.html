@@ -8,9 +8,9 @@
     {{ range $common }}<li><a href="{{ .Page.RelPermalink }}">#{{ .Page.LinkTitle }}</a> <span>{{ .Count }}</span></li>{{ end }}
   </ul>
   {{ with $once }}
-    <details class="once-tags">
-      <summary>{{ len . }} tags used once</summary>
-      <ul class="link-row">{{ range . }}<li><a href="{{ .Page.RelPermalink }}">#{{ .Page.LinkTitle }}</a></li>{{ end }}</ul>
-    </details>
+    <section class="once-tags">
+      <h2>Tags used once ({{ len . }})</h2>
+      <ul class="count-list">{{ range . }}<li><a href="{{ .Page.RelPermalink }}">#{{ .Page.LinkTitle }}</a></li>{{ end }}</ul>
+    </section>
   {{ end }}
 {{ end }}

@@ -2,11 +2,12 @@
 <html lang="{{ site.Language.Locale }}" data-theme="{{ site.Params.default_theme }}">
   <head>
     <meta charset="utf-8">
-  <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; font-src 'self'; connect-src 'self' https://webmention.io; media-src 'self' https:">
+    <meta name="referrer" content="no-referrer">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; font-src 'self'; connect-src 'self' https://webmention.io; media-src 'self' https:">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     {{ partial "head/seo.html" . }}
     {{ hugo.Generator }}
+    <link rel="icon" type="image/svg+xml" href="{{ relURL "book.svg" }}">
     {{ with .OutputFormats.Get "RSS" }}<link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ .RelPermalink }}">{{ end }}
     {{ partialCached "head/theme.html" . }}
     {{ $style := slice (resources.Get "css/themes.css") (resources.Get "css/social.css") | resources.Concat "css/site.css" | minify | fingerprint }}
@@ -14,20 +15,30 @@
     {{ partialCached "head-additions.html" . site.Language.Lang }}
   </head>
   <body>
-    <a class="skip-link" href="#main-content">Skip to posts</a>
+    <a class="skip-link" href="#main-content">Skip to content</a>
     {{ partial "social/header.html" . }}
-    <div class="site-grid">
-      <main id="main-content" class="feed-column" tabindex="-1">
+    {{ $browse := or .IsHome (eq .Section "threads") (eq .Kind "term") .Params.period }}
+    <div class="site-grid{{ if $browse }} with-index{{ end }}">
+      <main id="main-content" tabindex="-1">
         {{ block "main" . }}{{ end }}
       </main>
-      <aside class="site-rail" aria-label="About and browse">
-        {{ partialCached "social/rail.html" . site.Language.Lang }}
-      </aside>
+      {{ if $browse }}
+        <aside class="site-rail" aria-label="Browse the archive">
+          {{ partialCached "social/rail.html" . site.Language.Lang }}
+        </aside>
+      {{ end }}
     </div>
     <footer class="site-footer">
-      <span>&copy; {{ now.Year }} {{ site.Params.author | default site.Title }}</span>
-      <a href="{{ relURL "interactions/" }}">Likes and boosts</a>
-      {{ with site.Home.OutputFormats.Get "RSS" }}<a href="{{ .RelPermalink }}">RSS</a>{{ end }}
+      <div class="footer-inner">
+        <span>&copy; {{ now.Year }} {{ site.Params.author }}</span>
+        <a href="{{ relURL "colophon/" }}">Colophon</a>
+        <a href="{{ relURL "ai/" }}">AI use</a>
+        <a href="{{ relURL "interactions/" }}">Likes and boosts</a>
+        {{ with site.Home.OutputFormats.Get "RSS" }}<a href="{{ .RelPermalink }}">RSS</a>{{ end }}
+        <label class="theme-picker" hidden>Reading theme
+          <select>{{ range site.Params.themes }}<option value="{{ .id }}">{{ .name }}</option>{{ end }}</select>
+        </label>
+      </div>
     </footer>
     {{ $js := resources.Get "js/theme.js" | minify | fingerprint }}
     <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>

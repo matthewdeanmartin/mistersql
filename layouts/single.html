@@ -1,13 +1,23 @@
 {{ define "main" }}
   {{ $thread := .Params.socialParts }}
-  <header class="feed-heading">
+  <header class="feed-heading single-heading">
     <h1>{{ if .Params.hideTitle }}{{ cond (eq $thread nil) "Post" "Thread" }} from {{ .Date | time.Format "January 2, 2006" }}{{ else }}{{ .Title }}{{ end }}</h1>
-    {{ with $thread }}
-      {{ $words := 0 }}{{ range . }}{{ $words = add $words (countwords .contentText) }}{{ end }}
-      <p>{{ len . }} posts, {{ $words }} words</p>
-    {{ end }}
+    <p>By <a href="{{ site.Params.author_url }}">{{ site.Params.author }}</a>
+      {{- with $thread }}
+        {{- $words := 0 }}{{ range . }}{{ $words = add $words (countwords .contentText) }}{{ end }} · {{ len . }} posts, {{ $words }} words
+      {{- end }}
+      {{- if not .Params.hideTitle }} · {{ .Date | time.Format "January 2, 2006" }}
+      {{- end }}
+    </p>
   </header>
   {{ partial "social/card.html" (dict "page" . "single" true) }}
   {{ partial "webmentions.html" . }}
   {{ partial "webmentions-live.html" . }}
+  {{ if eq .Section "posts" }}
+    <nav class="post-links" aria-label="More posts">
+      {{ with .NextInSection }}<a href="{{ .RelPermalink }}">← Newer post</a>{{ end }}
+      {{ with site.GetPage (.Date.Format "/years/2006/01") }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}
+      {{ with .PrevInSection }}<a href="{{ .RelPermalink }}">Older post →</a>{{ end }}
+    </nav>
+  {{ end }}
 {{ end }}

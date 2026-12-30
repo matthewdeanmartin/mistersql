@@ -1,19 +1,41 @@
-/* The six themes: colour, type and measure only. social.css does the layout and
-   never names a colour or a font.
+/* USWDS 3.14.0 Latin web fonts. See static/fonts for attribution and OFL. */
+@font-face {
+  font-family: "Source Sans Pro";
+  font-display: swap;
+  src: url("../fonts/sourcesanspro-regular-webfont.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Source Sans Pro";
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/sourcesanspro-bold-webfont.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Source Sans Pro";
+  font-style: italic;
+  font-display: swap;
+  src: url("../fonts/sourcesanspro-italic-webfont.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Merriweather Web";
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/Latin-Merriweather-Bold.woff2") format("woff2");
+}
 
-   Each is modelled on something real, because a design that only avoids clichés
-   turns into the next one. House rules, checked by tests/test_site.py: no
-   gradients, no purple, no cream paper, no blur or glow, body text at 7:1
-   contrast and everything else at 4.5:1. Fonts are ones readers already have,
-   so nothing is downloaded and nobody is told who is reading. */
+:root {
+  --sans: "Source Sans Pro", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --serif: "Merriweather Web", Georgia, Cambria, "Times New Roman", serif;
+}
 
-/* Plain: a public-service page. Big, dark, unsurprising. */
+/* USWDS default primary family, base ink and base gray. */
 [data-theme="plain"] {
   color-scheme: light;
-  --bg: #ffffff; --surface: #f3f4f5; --text: #15181a; --muted: #505a5f;
-  --line: #c9ced1; --link: #0b5cad; --link-hover: #083f77; --mark: #ffe58a;
-  --font: "Helvetica Neue", Helvetica, Arial, sans-serif; --heading: var(--font);
-  --size: 1.125rem; --leading: 1.5; --measure: 38rem;
+  --bg: #ffffff; --surface: #f0f0f0; --text: #1b1b1b; --muted: #565c65;
+  --line: #dfe1e2; --link: #005ea2; --link-hover: #1a4480; --mark: #fee685;
+  --ink: #162e51; --focus: #2491ff;
+  --font: var(--sans); --heading: var(--serif);
+  --size: 1.25rem; --leading: 1.5; --measure: 39rem;
 }
 
 /* Book: a paperback page. Serif, longer leading, neutral paper. */
@@ -25,13 +47,13 @@
   --size: 1.1875rem; --leading: 1.62; --measure: 36rem;
 }
 
-/* Timeline: the 2012 social feed these posts were written in. Compact, boxed. */
+/* Timeline: compact type and spacing. */
 [data-theme="timeline"] {
   color-scheme: light;
   --bg: #e6ecf0; --column: #ffffff; --surface: #f1f5f7; --text: #14171a; --muted: #536471;
   --line: #d5dee3; --link: #0a66a8; --link-hover: #084b7c; --mark: #ffe9a3;
   --font: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif; --heading: var(--font);
-  --size: 1rem; --leading: 1.42; --measure: 37rem; --card-gap: .9rem; --gutter: 1rem;
+  --size: 1rem; --leading: 1.42; --measure: 37rem; --card-gap: .9rem;
 }
 
 /* Manual: a printed reference manual. Dense, wide, ruled, sans over serif. */
@@ -49,7 +71,7 @@
   color-scheme: dark;
   --bg: #1c1e20; --surface: #282b2e; --text: #d6d8da; --muted: #a0a6ab;
   --line: #3d4246; --link: #9cc3e6; --link-hover: #c3dcf2; --mark: #5c5220;
-  --font: "Helvetica Neue", Helvetica, Arial, sans-serif; --heading: var(--font);
+  --font: var(--sans); --heading: var(--serif);
   --size: 1.125rem; --leading: 1.58; --measure: 37rem;
 }
 

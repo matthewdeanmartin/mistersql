@@ -2,13 +2,11 @@
 {{ $single := .single }}
 {{ $parts := $page.Params.socialParts | default slice }}
 <article class="social-card h-entry{{ if $single }} social-card-single{{ end }}">
-  <header class="card-meta">
-    <a class="card-author p-author h-card" href="{{ site.Home.RelPermalink }}">{{ site.Params.author | default site.Title }}</a>
-    <a class="card-time u-url" href="{{ $page.RelPermalink }}"><time class="dt-published" datetime="{{ $page.Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ $page.Date | time.Format "January 2, 2006" }}</time></a>
-    {{ with $page.Params.source }}<span>{{ . | title }}</span>{{ end }}
-  </header>
+  <span class="visually-hidden p-author h-card">{{ site.Params.author }}</span>
   <div class="card-content e-content prose">
-    {{ if not $page.Params.hideTitle }}{{ with $page.Title }}<h2><a href="{{ $page.RelPermalink }}">{{ . }}</a></h2>{{ end }}{{ end }}
+    {{ if and (not $single) (not $page.Params.hideTitle) }}
+      {{ with $page.Title }}<h3><a href="{{ $page.RelPermalink }}">{{ . }}</a></h3>{{ end }}
+    {{ end }}
     {{ with $page.Params.contentWarning }}
       <details class="content-warning">
         <summary>Content warning: {{ . }}</summary>
@@ -22,11 +20,22 @@
   </div>
   {{ if and $parts (not $single) }}
     {{ $more := sub (len $parts) 1 }}
-    <p class="thread-more"><a href="{{ $page.RelPermalink }}">Read the whole thread ({{ $more }} more post{{ if ne $more 1 }}s{{ end }})</a></p>
+    <p class="thread-more"><a href="{{ $page.RelPermalink }}">Read thread ({{ $more }} more post{{ if ne $more 1 }}s{{ end }}) <span aria-hidden="true">→</span></a></p>
   {{ end }}
   <footer class="card-foot">
-    {{ range $page.GetTerms "tags" }}<a class="p-category" href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a>{{ end }}
-    {{ with $page.Params.socialMetrics }}{{ partial "social/metrics.html" . }}{{ end }}
-    {{ with $page.Params.canonicalUrl }}<a class="u-syndication" href="{{ . }}" rel="syndication noopener">Original</a>{{ end }}
+    <a class="u-url" href="{{ $page.RelPermalink }}">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
+      <time class="dt-published" datetime="{{ $page.Date.Format "2006-01-02T15:04:05Z07:00" }}"><span class="visually-hidden">Permalink for {{ $page.Date | time.Format "January 2, 2006" }} at </span>{{ $page.Date | time.Format "3:04 PM MST" }}</time>
+    </a>
+    {{ with $page.Params.source }}
+      {{ $source := . | title }}
+      {{ with $page.Params.canonicalUrl }}
+        <a class="u-syndication" href="{{ . }}" rel="syndication noopener">{{ $source }} <svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 2h5v5M14 2 6 10M6 3H2v11h11v-4"/></svg></a>
+      {{ else }}<span>{{ $source }}</span>{{ end }}
+    {{ end }}
+    {{ if $single }}
+      {{ range $page.GetTerms "tags" }}<a class="p-category" href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a>{{ end }}
+      {{ with $page.Params.socialMetrics }}{{ partial "social/metrics.html" . }}{{ end }}
+    {{ end }}
   </footer>
 </article>

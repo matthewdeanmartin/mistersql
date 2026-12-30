@@ -1,7 +1,7 @@
 baseURL = 'https://mistersql.wakayos.com/'
 enableRobotsTXT = true
 locale = 'en-us'
-title = 'Mistersql'
+title = 'MisterSQL'
 theme = 'ananke'
 
 # Real-data preview pages are a local, ignored quarantine from the importer

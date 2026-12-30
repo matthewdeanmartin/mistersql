@@ -1,5 +1,9 @@
 {{ define "main" }}
-  <h1 class="visually-hidden">Posts by {{ site.Params.author | default site.Title }}</h1>
+  {{ $pager := partial "func/pager.html" . }}
+  <header class="feed-heading">
+    <h1>{{ if eq $pager.PageNumber 1 }}Recent posts{{ else }}Older posts{{ end }}</h1>
+    <p>Writing by <a href="{{ site.Params.author_url }}">{{ site.Params.author }}</a> from Mastodon and Twitter.</p>
+  </header>
   {{ with .Content }}<div class="feed-intro prose">{{ . }}</div>{{ end }}
-  {{ partial "social/feed.html" (partial "func/pager.html" .) }}
+  {{ partial "social/feed.html" $pager }}
 {{ end }}

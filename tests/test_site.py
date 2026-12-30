@@ -81,7 +81,7 @@ class SiteTests(unittest.TestCase):
         site = Path(folder.name)
         for name in ("layouts", "assets/css", "assets/js"):
             shutil.copytree(ROOT / name, site / name)
-        for name in ("years", "threads", "search"):
+        for name in ("years", "threads", "search", "ai", "colophon"):
             shutil.copytree(ROOT / "content" / name, site / "content" / name)
         (site / "content/posts").mkdir()
         (site / "content/posts/essay.md").write_text(
@@ -167,6 +167,28 @@ class SiteTests(unittest.TestCase):
         self.assertIn("45 posts and threads", self.page("years/2024"))
         self.assertIn("Solo tag", self.page("years/2023/01"))
         self.assertNotIn("Said twice", self.page("years/2023/01"))
+
+    def test_archive_notes_are_pages_outside_the_feed(self) -> None:
+        home = self.page("")
+        footer = home.split('<footer class="site-footer">')[1]
+        feed = (self.public / "index.xml").read_text(encoding="utf-8")
+        for path in ("ai", "colophon"):
+            self.assertIn(f'href="/site/{path}/"', footer)
+            self.assertIn(f"<loc>{BASE}{path}/</loc>", self.sitemap)
+            self.assertNotIn(f"{BASE}{path}/", feed)
+            note = self.page(path)
+            self.assertIn('class="prose about"', note)
+            self.assertNotIn('class="site-rail"', note)
+            self.assertNotIn('class="social-card', note)
+
+    def test_reading_layout_groups_days_and_only_folds_warnings(self) -> None:
+        month = self.page("years/2024/05")
+        self.assertEqual(month.count('class="day">May 15, 2024</h2>'), 1)
+        self.assertIn('class="post-links"', self.page("posts/twitter/t1"))
+        self.assertNotIn('class="site-rail"', self.page("posts/twitter/t1"))
+        self.assertNotIn("<details", self.page("tags"))
+        self.assertIn('href="/site/tags/rare/"', self.page("tags"))
+        self.assertIn('<details class="content-warning">', self.page("posts/twitter/cw"))
 
     def test_picker_offers_every_theme(self) -> None:
         page = self.page("")
