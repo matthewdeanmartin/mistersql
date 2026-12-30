@@ -47,7 +47,6 @@ jobs:
           lfs: false
 
       - name: Setup Pages
-        id: pages
         uses: actions/configure-pages@v6.0.0
 
       - name: Install uv
@@ -150,15 +149,13 @@ jobs:
           key: hugo-${{ github.run_id }}
           restore-keys: hugo-
 
+      # Use the same HTTPS baseURL from hugo.toml as the webmention importer.
       - name: Build
-        env:
-          BASE_URL: ${{ steps.pages.outputs.base_url }}/
         run: |
           echo "Building the project..."
           hugo build \
             --gc \
             --minify \
-            --baseURL "$BASE_URL" \
             --cacheDir "${RUNNER_TEMP}/.cache/hugo"
 
       - name: Cache save

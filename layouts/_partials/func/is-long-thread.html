@@ -1,0 +1,2 @@
+{{/* Keep the Threads listing and the search index on the same threshold. */}}
+{{ return and (eq .Params.socialKind "storm") (ge (len .Params.socialParts) 3) }}

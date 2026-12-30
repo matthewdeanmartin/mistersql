@@ -29,7 +29,14 @@
     {{ if not (findRE `^https?://` $record.target 1) }}
       {{ errorf "interaction %s-%d has a target that is not a web URL" $day (add $index 1) }}
     {{ end }}
-    {{ $target := $record.target | htmlEscape }}
+    {{/* Keep historical records intact, but link local interactions to their new home. */}}
+    {{ $url := $record.target }}
+    {{ with site.Params.previous_base_url }}
+      {{ if strings.HasPrefix $url . }}
+        {{ $url = printf "%s%s" site.BaseURL (strings.TrimPrefix . $url) }}
+      {{ end }}
+    {{ end }}
+    {{ $target := $url | htmlEscape }}
     {{ $class := index $kindClass $record.kind | default "u-mention-of" }}
     {{ $verb := index $kindVerb $record.kind | default "Mentioned" }}
 
@@ -68,7 +75,7 @@
       "dates" (dict "date" (time.AsTime $record.published))
       "params" (dict
         "interactionKind" $record.kind
-        "interactionTarget" $record.target
+        "interactionTarget" $url
         "interactionAuthor" $record.targetAuthor
         "interactionProvider" $record.provider
       )

@@ -56,9 +56,10 @@ class PullError(RuntimeError):
     """Anything that should stop the build with a readable message."""
 
 
-def site_base_url() -> str:
+def site_base_urls() -> tuple[str, str]:
     with (REPO_ROOT / "hugo.toml").open("rb") as handle:
-        return tomllib.load(handle)["baseURL"]
+        config = tomllib.load(handle)
+    return config["baseURL"], config["params"].get("previous_base_url", "")
 
 
 def is_web_url(value: Any) -> bool:
@@ -165,13 +166,15 @@ def fetch_all(fetch: Fetch, params: Params, token: str | None) -> list[dict[str,
     raise PullError("webmention.io returned more pages than expected.")
 
 
-def discover_targets(fetch: Fetch, token: str, base_url: str) -> list[str]:
-    """This site's pages that have at least one public mention."""
+def discover_targets(fetch: Fetch, token: str, base_url: str, previous: str = "") -> list[str]:
+    """Query public mentions at the exact URLs that originally received them."""
+    bases = (base_url, previous) if previous else (base_url,)
     return sorted(
         {
             urllib.parse.urldefrag(raw["wm-target"]).url
             for raw in fetch_all(fetch, [], token)
-            if not raw.get("wm-private") and belongs_to_site(raw.get("wm-target"), base_url)
+            if not raw.get("wm-private")
+            and any(belongs_to_site(raw.get("wm-target"), base) for base in bases)
         }
     )
 
@@ -185,13 +188,17 @@ def fetch_public(fetch: Fetch, targets: list[str]) -> list[dict[str, Any]]:
 
 
 def group_by_page(
-    mentions: Iterable[dict[str, Any]], base_url: str
+    mentions: Iterable[dict[str, Any]], base_url: str, previous: str = ""
 ) -> dict[str, list[dict[str, Any]]]:
-    by_id = {
-        trimmed["wm-id"]: trimmed
-        for raw in mentions
-        if (trimmed := trim_mention(raw, base_url)) is not None
-    }
+    by_id = {}
+    for raw in mentions:
+        # Rebase only the former project subtree, never sibling GitHub sites.
+        if previous and belongs_to_site(raw.get("wm-target"), previous):
+            old = urllib.parse.urlsplit(raw["wm-target"])
+            suffix = old.path.removeprefix(urllib.parse.urlsplit(previous).path.rstrip("/"))
+            raw = {**raw, "wm-target": base_url.rstrip("/") + (suffix or "/")}
+        if (trimmed := trim_mention(raw, base_url)) is not None:
+            by_id[trimmed["wm-id"]] = trimmed
     pages: dict[str, list[dict[str, Any]]] = {}
     for mention in sorted(by_id.values(), key=lambda m: (m["published"], m["wm-id"])):
         pages.setdefault(slug_for_target(mention["wm-target"]), []).append(mention)
@@ -232,7 +239,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     args = parser.parse_args(argv)
 
-    base_url = site_base_url()
+    base_url, previous = site_base_urls()
     try:
         if args.fixture:
             mentions = json.loads(args.fixture.read_text(encoding="utf-8"))["children"]
@@ -240,12 +247,13 @@ def main(argv: list[str] | None = None) -> int:
             token = read_token()
             if not token:
                 raise PullError("No webmention.io token. Set WEBMENTION_IO_TOKEN.")
-            mentions = fetch_public(http_fetch, discover_targets(http_fetch, token, base_url))
+            targets = discover_targets(http_fetch, token, base_url, previous)
+            mentions = fetch_public(http_fetch, targets)
     except PullError as error:
         print(f"error: {error}", file=sys.stderr)
         return 1
 
-    pages = group_by_page(mentions, base_url)
+    pages = group_by_page(mentions, base_url, previous)
     replace_data(pages, DATA_DIR)
     print(f"Wrote {sum(map(len, pages.values()))} public mention(s) for {len(pages)} page(s).")
     return 0

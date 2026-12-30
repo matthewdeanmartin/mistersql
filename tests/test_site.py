@@ -48,6 +48,17 @@ RECORDS = [
     record("cw", "2023-01-02T10:00:00+00:00", "HIDDENTEXT", contentWarning="Spoilers"),
     record("dup1", "2023-02-01T10:00:00+00:00", "Said twice"),
     record("dup2", "2023-03-01T10:00:00+00:00", "Said twice"),
+    *(
+        record(
+            f"storm{size}", "2023-06-01T10:00:00+00:00", f"Storm of {size}",
+            socialKind="storm", source="mastodon",
+            parts=[
+                part(f"s{i}", f"s{i-1}" if i else None, f"2023-06-01T10:0{i}:00+00:00", f"Part {i}")
+                for i in range(size)
+            ],
+        )
+        for size in (2, 3)
+    ),
     record(
         "t1", "2023-04-01T10:00:00+00:00", "Thread opening",
         socialKind="storm",
@@ -73,6 +84,9 @@ class SiteTests(unittest.TestCase):
         for name in ("years", "threads", "search"):
             shutil.copytree(ROOT / "content" / name, site / "content" / name)
         (site / "content/posts").mkdir()
+        (site / "content/posts/essay.md").write_text(
+            "---\ntitle: An essay\ndate: 2022-08-01\n---\nOriginal essay.\n", encoding="utf-8",
+        )
         shutil.copy(ROOT / "content/posts/_content.gotmpl", site / "content/posts")
         config = (ROOT / "hugo.toml").read_text(encoding="utf-8")
         config = re.sub(r"(?m)^baseURL = .*$", f"baseURL = '{BASE}'", config)
@@ -116,12 +130,16 @@ class SiteTests(unittest.TestCase):
         self.assertEqual([i["w"] for i in index if "HIDDENTEXT" in i["t"]], ["Spoilers"])
 
     def test_what_is_kept_out_of_search_engines(self) -> None:
-        for path in ("tags/rare/", "years/2024/05/", "search/"):
-            self.assertIn("noindex", self.meta(path, "robots"))
+        for path in ("tags/rare/", "years/2024/05/", "search/", "posts/twitter/n1/", "posts/mastodon/storm2/"):
+            self.assertEqual(self.meta(path, "robots"), "noindex, follow")
             self.assertNotIn(f"<loc>{BASE}{path}</loc>", self.sitemap)
-        for path in ("tags/common/", "years/2024/", "posts/twitter/n1/"):
+        for path in ("tags/common/", "years/2024/", "posts/essay/", "posts/twitter/t1/", "posts/mastodon/storm3/"):
             self.assertEqual(self.meta(path, "robots"), "index, follow")
             self.assertIn(f"<loc>{BASE}{path}</loc>", self.sitemap)
+        self.assertIn("Numbered 1", self.page("posts/twitter/n1"))
+        self.assertIn("Part 1", self.page("posts/mastodon/storm2"))
+        self.assertIn("posts/mastodon/storm3/", self.page("threads"))
+        self.assertNotIn("posts/mastodon/storm2/", self.page("threads"))
 
     def test_repeated_text_points_at_one_page(self) -> None:
         first = BASE + "posts/twitter/dup1/"

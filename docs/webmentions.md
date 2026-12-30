@@ -33,8 +33,8 @@ here needs a server of your own, and nothing writes to the repository.
   account, private mentions included, so it is used only to find which of this
   site's pages have mentions. The mentions themselves come from queries without
   the token, which webmention.io answers with public ones only.
-- **Only this site's pages.** The account also covers other sites on the same
-  domain; anything outside `baseURL` is ignored.
+- **Only this site's pages.** The importer accepts the current `baseURL` and
+  the old project path in `params.previous_base_url`.
 - **No reply text and no photos.** A reply is shown as a name and a link.
 - **Deletions take effect.** Every build starts from nothing, so a mention gone
   from webmention.io is gone from the site after the next daily build.
@@ -70,16 +70,18 @@ These are the steps that are easy to get subtly wrong, so they are written out.
 5. **Run the job once by hand** — Actions → *Build and deploy* → *Run workflow* —
    to confirm the token works before trusting the schedule.
 
-## The URL problem, worth deciding early
+## Moving to mistersql.wakayos.com
 
-Webmentions are keyed by **URL**, and this site's posts live at
-`https://matthewdeanmartin.github.io/mistersql/…`.
+After HTTPS is live, register `https://mistersql.wakayos.com/` with
+webmention.io using the steps above. Check the new site identity and that
+the Actions token can see both registrations. A redirect alone does not
+transfer webmention.io records.
 
-If you ever move to a custom domain, every mention collected against the old
-URLs is stranded — the receiver has no idea the two addresses are the same page,
-and migrating them is manual and lossy. **If a custom domain is coming, get it
-before collecting mentions you would mind losing.** The setup above is identical
-either way; only the timing matters.
+The importer queries public mentions under their original URLs. When the
+account still has access to the old project, it maps mentions from
+`https://matthewdeanmartin.github.io/mistersql/posts/init/` to
+`https://mistersql.wakayos.com/posts/init/` for display. Other GitHub
+projects stay out of the archive.
 
 ## Trying it without waiting for real mentions
 

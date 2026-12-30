@@ -60,6 +60,23 @@ def run(api: FakeApi) -> dict[str, list[dict]]:
 
 
 class PullWebmentionsTests(unittest.TestCase):
+    def test_previous_domain_is_queried_then_rebased_for_display(self) -> None:
+        current = "https://new.example/"
+        original = BASE + "posts/a/"
+        new = current + "posts/a/"
+        api = FakeApi([
+            mention(1, original), mention(2, new), mention(3, BASE),
+            mention(4, BASE + "private/", **{"wm-private": True}),
+            mention(5, "https://blog.example/site-other/posts/a/"),
+        ])
+        targets = pull.discover_targets(api, "token", current, BASE)
+        self.assertEqual(set(targets), {BASE, original, new})
+        pages = pull.group_by_page(pull.fetch_public(api, targets), current, BASE)
+        self.assertEqual(set(pages), {"index", "posts-a"})
+        self.assertEqual([m["wm-id"] for m in pages["posts-a"]], [1, 2])
+        self.assertEqual(pages["posts-a"][0]["wm-target"], new)
+        self.assertIsNone(api.calls[-1][1])
+
     def test_private_mentions_never_reach_the_output(self) -> None:
         private = {"wm-private": True, "url": "https://secret.example/1"}
         pages = run(
@@ -137,6 +154,7 @@ class TemplateTests(unittest.TestCase):
         (site / "hugo.toml").write_text(
             f"baseURL = '{BASE}'\ntitle = 't'\n[security]\n"
             "allowContent = ['text/markdown', 'text/html']\n"
+            "[params]\nprevious_base_url = 'https://old.example/archive/'\n"
         )
         (site / "layouts/single.html").write_text(
             '{{ .Content }}{{ partial "webmentions.html" . }}'
@@ -152,6 +170,17 @@ class TemplateTests(unittest.TestCase):
             ["hugo", "build", "-s", str(site)], capture_output=True, text=True, timeout=60
         )
         return result, site / "public"
+
+    def test_internal_interaction_links_follow_the_move(self) -> None:
+        result, public = self.build({
+            "kind": "like",
+            "target": "https://old.example/archive/a/",
+            "published": "2026-01-01T00:00:00Z",
+        })
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        page = (public / "interactions/2026-01-01-1/index.html").read_text(encoding="utf-8")
+        self.assertIn(f'href="{BASE}a/"', page)
+        self.assertNotIn("old.example", page)
 
     def test_interaction_text_is_escaped(self) -> None:
         result, public = self.build(
